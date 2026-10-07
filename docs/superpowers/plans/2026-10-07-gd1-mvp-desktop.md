@@ -187,7 +187,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 **Files:** Create `tools/settings/SettingsTool.tsx`.
 
 - Thư mục output (chọn/đặt lại "cùng thư mục video"), mẫu tên file, encoder (auto/libx264/h264_videotoolbox/h264_nvenc), thiết bị (Auto/GPU/CPU → restart sidecar), ngôn ngữ, thông tin engine (version, device, ffmpeg).
-- [ ] → commit `feat(app): settings tool`.
+- [x] → commit `feat(app): settings tool`.
 
 ### Task 14: Đóng gói
 
