@@ -209,4 +209,4 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 ### Task 16: Ghi chú build GĐ1
 
 **Files:** Create `docs/superpowers/notes/2026-10-gd1-build.md` (lệnh đã chạy + kết quả, checklist test tay, lệch spec).
-- [ ] commit `docs: GD1 build notes`.
+- [x] commit `docs: GD1 build notes`.
