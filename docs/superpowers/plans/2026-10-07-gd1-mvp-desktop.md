@@ -80,13 +80,13 @@ app/
 
 Pack layout: `<packId>/python/...` (python-build-standalone đã cài deps vào site-packages). Không kèm `vsr_engine` (đi theo app).
 
-- [ ] **Step 1: Test** (hàm thuần, không tải mạng): `pack_ids()` = 4 id; `torch_spec("win-x64-cuda")` trả index `cu126`; `torch_spec("win-x64-directml")` trả `torch==2.4.1`, `torchvision==0.19.1`, `torch-directml`; `python_exe(root, "win-...")` = `python/python.exe`, mac = `python/bin/python3`; `manifest_entry(path, id, version, url)` có `size`, `sha256` đúng (file tạm); `requirements_from_lock()` loại torch/torchvision khỏi danh sách export khi được yêu cầu.
-- [ ] **Step 2: Code** — CLI: `uv run python scripts/build_runtime_pack.py --pack mac-arm64-mps --out dist/runtime [--base-url URL]`:
+- [x] **Step 1: Test** (hàm thuần, không tải mạng): `pack_ids()` = 4 id; `torch_spec("win-x64-cuda")` trả index `cu126`; `torch_spec("win-x64-directml")` trả `torch==2.4.1`, `torchvision==0.19.1`, `torch-directml`; `python_exe(root, "win-...")` = `python/python.exe`, mac = `python/bin/python3`; `manifest_entry(path, id, version, url)` có `size`, `sha256` đúng (file tạm); `requirements_from_lock()` loại torch/torchvision khỏi danh sách export khi được yêu cầu.
+- [x] **Step 2: Code** — CLI: `uv run python scripts/build_runtime_pack.py --pack mac-arm64-mps --out dist/runtime [--base-url URL]`:
   1. `uv python install 3.12 --install-dir <tmp>` → copy thư mục python vào `<stage>/python`.
   2. `uv export --no-dev --no-hashes --no-emit-project --frozen` → requirements; torch/torchvision cài riêng theo `torch_spec`.
   3. `uv pip install --python <stage python> --break-system-packages -r req`; xoá `__pycache__`, `tests` lớn không cần.
   4. Nén `tar.gz` → `<out>/<packId>-<version>.tar.gz`; ghi `<out>/<packId>.json` (entry manifest).
-- [ ] **Step 3:** test pass → commit `feat(engine): runtime pack build script`. Chạy nền build `mac-arm64-mps` (kiểm tra ở Task 14).
+- [x] **Step 3:** test pass → commit `feat(engine): runtime pack build script`. Chạy nền build `mac-arm64-mps` (kiểm tra ở Task 14).
 
 ### Task 3: Scaffold app
 
