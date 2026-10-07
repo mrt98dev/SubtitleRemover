@@ -1197,7 +1197,7 @@ class InpainterPool:
 
 **Files:** Create `engine/scripts/vendor_vsr.sh`, `engine/scripts/fetch_models.py`, `engine/vsr_engine/inpaint/_vendor/*`, `engine/vsr_engine/inpaint/sttn.py`, `engine/vsr_engine/inpaint/lama.py`; Modify `engine/tests/test_inpaint.py`.
 
-- [ ] **Step 1: Script vendor** `engine/scripts/vendor_vsr.sh`:
+- [x] **Step 1: Script vendor** `engine/scripts/vendor_vsr.sh`:
 ```bash
 #!/usr/bin/env bash
 # Copy code model từ VSR (pin commit) vào vsr_engine/inpaint/_vendor. Chạy từ thư mục engine/.
@@ -1226,7 +1226,7 @@ grep -rn "backend\." "$DST" && { echo "Còn import backend.*"; exit 1; } || echo
 
 Run: `cd engine && bash scripts/vendor_vsr.sh` → in `OK`; 5 file trong `_vendor/`. Kiểm tra: `uv run python -c "import vsr_engine.inpaint._vendor.network_sttn, vsr_engine.inpaint._vendor.area, vsr_engine.inpaint._vendor.lama_util"` không lỗi.
 
-- [ ] **Step 2: Script tải model** `engine/scripts/fetch_models.py`:
+- [x] **Step 2: Script tải model** `engine/scripts/fetch_models.py`:
 ```python
 """Tải weights STTN-det và LAMA từ VSR (pin commit) vào models_dir, ghép file bị chia nhỏ."""
 import csv
@@ -1283,7 +1283,7 @@ if __name__ == "__main__":
 
 Run: `cd engine && uv run python scripts/fetch_models.py` → tạo `~/.subtitle-remover/models/sttn-det/sttn.pth` (~66MB) và `big-lama/big-lama.pt` (~206MB).
 
-- [ ] **Step 3: Viết test (đánh dấu `models`)** — thêm vào `engine/tests/test_inpaint.py`:
+- [x] **Step 3: Viết test (đánh dấu `models`)** — thêm vào `engine/tests/test_inpaint.py`:
 ```python
 from vsr_engine.config import default_models_dir
 from vsr_engine.inpaint.registry import MODEL_FILES
@@ -1324,7 +1324,7 @@ def test_model_inpainter(name):
 ```
 Run: `uv run pytest tests/test_inpaint.py -q` → FAIL ở 2 test models (thiếu `vsr_engine.inpaint.sttn`/`lama`).
 
-- [ ] **Step 4: Implement STTN** `engine/vsr_engine/inpaint/sttn.py` (chuyển từ `backend/inpaint/sttn_det_inpaint.py`, bỏ config Qt; khác upstream: (1) chiều cao dải lấy theo vùng thực tế thay vì `split_h` cố định — tránh lỗi khi video thấp; (2) chỉ ghép pixel trong mask, không ghi đè cả dải):
+- [x] **Step 4: Implement STTN** `engine/vsr_engine/inpaint/sttn.py` (chuyển từ `backend/inpaint/sttn_det_inpaint.py`, bỏ config Qt; khác upstream: (1) chiều cao dải lấy theo vùng thực tế thay vì `split_h` cố định — tránh lỗi khi video thấp; (2) chỉ ghép pixel trong mask, không ghi đè cả dải):
 ```python
 import cv2
 import numpy as np
@@ -1394,7 +1394,7 @@ class SttnInpainter:
         return [cv2.cvtColor(np.clip(c, 0, 255).astype(np.uint8), cv2.COLOR_RGB2BGR) for c in comp]
 ```
 
-- [ ] **Step 5: Implement LAMA** `engine/vsr_engine/inpaint/lama.py` (chuyển từ `backend/inpaint/lama_inpaint.py`; khác upstream: đổi BGR↔RGB cho đúng model, chỉ ghép trong mask):
+- [x] **Step 5: Implement LAMA** `engine/vsr_engine/inpaint/lama.py` (chuyển từ `backend/inpaint/lama_inpaint.py`; khác upstream: đổi BGR↔RGB cho đúng model, chỉ ghép trong mask):
 ```python
 import numpy as np
 import cv2
@@ -1441,9 +1441,9 @@ class LamaInpainter:
         return results
 ```
 
-- [ ] **Step 6: Chạy test** → `uv run pytest tests/test_inpaint.py -q` → tất cả pass (2 test `models` pass nếu đã fetch model, skip nếu chưa). Trên Mac, test chạy trên MPS. Nếu MPS báo op không hỗ trợ: đặt `PYTORCH_ENABLE_MPS_FALLBACK=1` trong `vsr_engine/__init__.py` (trước khi import torch) rồi chạy lại.
+- [x] **Step 6: Chạy test** → `uv run pytest tests/test_inpaint.py -q` → tất cả pass (2 test `models` pass nếu đã fetch model, skip nếu chưa). Trên Mac, test chạy trên MPS. Nếu MPS báo op không hỗ trợ: đặt `PYTORCH_ENABLE_MPS_FALLBACK=1` trong `vsr_engine/__init__.py` (trước khi import torch) rồi chạy lại.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 ```bash
 git add engine && git commit -m "feat(engine): vendor STTN-det and LAMA inpainters from VSR"
 ```
