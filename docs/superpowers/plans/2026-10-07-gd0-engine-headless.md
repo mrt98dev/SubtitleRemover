@@ -327,7 +327,7 @@ Lưu ý: `find_tool("ffmpeg")` đọc env `VSR_FFMPEG`; `find_tool("ffprobe")` �
 
 **Files:** Create `engine/vsr_engine/media/__init__.py` (rỗng), `engine/vsr_engine/media/probe.py`, `engine/tests/test_probe.py`; Modify `engine/tests/conftest.py`.
 
-- [ ] **Step 1: Fixture video mẫu**
+- [x] **Step 1: Fixture video mẫu**
 
 `engine/tests/conftest.py`:
 ```python
@@ -370,7 +370,7 @@ def sample_video(tmp_path_factory, settings):
     return out
 ```
 
-- [ ] **Step 2: Viết test fail**
+- [x] **Step 2: Viết test fail**
 
 `engine/tests/test_probe.py`:
 ```python
@@ -398,7 +398,7 @@ def test_probe_not_video(tmp_path, settings):
 ```
 Run → FAIL (module chưa có).
 
-- [ ] **Step 3: Implement** `engine/vsr_engine/media/probe.py`:
+- [x] **Step 3: Implement** `engine/vsr_engine/media/probe.py`:
 ```python
 import json
 import subprocess
@@ -471,8 +471,8 @@ def probe(path: str, settings: Settings) -> VideoInfo:
     )
 ```
 
-- [ ] **Step 4: Chạy test** → `uv run pytest tests/test_probe.py -q` → `2 passed`.
-- [ ] **Step 5: Commit** `git add engine && git commit -m "feat(engine): ffprobe-based video probe"`
+- [x] **Step 4: Chạy test** → `uv run pytest tests/test_probe.py -q` → `2 passed`.
+- [x] **Step 5: Commit** `git add engine && git commit -m "feat(engine): ffprobe-based video probe"`
 
 ---
 
