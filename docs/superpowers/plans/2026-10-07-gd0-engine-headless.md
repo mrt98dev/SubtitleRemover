@@ -926,7 +926,7 @@ def segment_stream(
 
 **Files:** Create `engine/vsr_engine/device.py`, `engine/tests/test_device.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_device.py`:
 ```python
@@ -966,7 +966,7 @@ def test_unknown_raises():
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/device.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/device.py`:
 ```python
 import importlib.util
 from dataclasses import dataclass
@@ -1027,8 +1027,8 @@ def select_device(pref: str = "auto") -> DeviceInfo:
     return found
 ```
 
-- [ ] **Step 3: Chạy test** → pass (một số skip tuỳ máy).
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): compute device selection"`
+- [x] **Step 3: Chạy test** → pass (một số skip tuỳ máy).
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): compute device selection"`
 
 ---
 
