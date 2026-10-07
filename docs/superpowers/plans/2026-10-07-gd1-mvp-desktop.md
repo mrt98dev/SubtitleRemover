@@ -160,7 +160,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 
 - `createApiClient({port, token}, fetchImpl?, WebSocketImpl?)`: `health()`, `info()`, `probe(path)`, `frameUrl(path, t)` (fetch blob → objectURL), `submitRemove(spec)`, `listJobs()`, `cancelJob(id)`, `subscribeJobs(cb)` (WebSocket `/jobs/events?token=`, tự nối lại sau 1s khi đứt); lỗi HTTP → `ApiError(status, detail)` (đọc `detail` của FastAPI, kể cả mảng lỗi 422).
 - Test: header Bearer; parse lỗi 400/422; subscribe nhận event và reconnect (WebSocket giả).
-- [ ] → commit `feat(app): engine api client`.
+- [x] → commit `feat(app): engine api client`.
 
 ### Task 11: Màn setup lần đầu
 
