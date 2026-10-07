@@ -144,7 +144,7 @@ export class RuntimeManager {
 
   private async extractPack(pack: PackId, archive: string, entry: FileEntry): Promise<void> {
     const target = this.packDir(pack)
-    const tmp = `${target}.extract`
+    const tmp = `${target}.extract-${process.pid}-${Date.now()}`
     await rm(tmp, { recursive: true, force: true })
     await mkdir(tmp, { recursive: true })
     await tar.x({ file: archive, cwd: tmp })

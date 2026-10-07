@@ -55,15 +55,26 @@ export class Controller {
     return this.runtime.status(this.settings.get().runtimePack)
   }
 
-  async installRuntime(pack: PackId | null, models: string[], onProgress: Listener<SetupProgress>): Promise<RuntimeStatus> {
-    this.installAbort?.abort()
+  private installing: Promise<RuntimeStatus> | null = null
+
+  /** Cài pack + model; gọi lại khi đang cài sẽ dùng chung lần cài đang chạy (không chạy song song). */
+  installRuntime(pack: PackId | null, models: string[], onProgress: Listener<SetupProgress>): Promise<RuntimeStatus> {
+    if (this.installing) return this.installing
+    this.installing = this.doInstall(pack, models, onProgress).finally(() => {
+      this.installing = null
+    })
+    return this.installing
+  }
+
+  private async doInstall(pack: PackId | null, models: string[], onProgress: Listener<SetupProgress>): Promise<RuntimeStatus> {
     const ac = new AbortController()
     this.installAbort = ac
     const required = this.runtimeStatus().requiredModels
+    this.log.info(`bắt đầu cài runtime ${pack ?? '(dev)'} models=${[...required, ...models].join(',')}`)
     try {
       await this.runtime.install(pack, [...new Set([...required, ...models])], onProgress, ac.signal)
       if (pack) this.settings.update({ runtimePack: pack })
-      this.log.info(`đã cài runtime ${pack ?? '(dev)'} + models ${models.join(',')}`)
+      this.log.info(`đã cài runtime ${pack ?? '(dev)'}`)
     } catch (e) {
       const cancelled = ac.signal.aborted
       this.log.error('cài runtime lỗi', e)
