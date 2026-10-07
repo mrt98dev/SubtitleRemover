@@ -1,0 +1,116 @@
+{
+  "app": { "name": "SubtitleRemover" },
+  "tools": { "remover": "Xoá sub/logo", "settings": "Cài đặt" },
+  "common": {
+    "cancel": "Huỷ",
+    "retry": "Thử lại",
+    "close": "Đóng",
+    "delete": "Xoá",
+    "browse": "Chọn…",
+    "reset": "Đặt lại",
+    "openFolder": "Mở thư mục",
+    "loading": "Đang tải…",
+    "error": "Lỗi"
+  },
+  "engine": {
+    "starting": "Đang khởi động engine xử lý…",
+    "startingHint": "Lần đầu có thể mất khoảng một phút.",
+    "crashed": "Engine bị dừng đột ngột, đang khởi động lại…",
+    "failed": "Engine không chạy được",
+    "openLogs": "Mở thư mục log",
+    "stopped": "Engine chưa chạy"
+  },
+  "setup": {
+    "title": "Chuẩn bị lần đầu",
+    "intro": "SubtitleRemover cần tải bộ chạy (runtime) và model AI phù hợp với máy của bạn. Việc này chỉ làm một lần.",
+    "hardware": "Phần cứng",
+    "gpu": "GPU",
+    "pack": "Gói runtime",
+    "packs": {
+      "mac-arm64-mps": "macOS Apple Silicon (GPU Metal)",
+      "win-x64-cuda": "Windows + NVIDIA (CUDA)",
+      "win-x64-directml": "Windows + AMD/Intel (DirectML)",
+      "win-x64-cpu": "Windows (chỉ CPU, chậm)"
+    },
+    "recommended": "đề xuất",
+    "devRuntime": "Chế độ dev: dùng engine/.venv",
+    "models": "Model",
+    "present": "đã có",
+    "missing": "cần tải",
+    "downloadSize": "Dung lượng cần tải: {{size}}",
+    "download": "Tải xuống",
+    "downloading": "Đang tải {{file}}",
+    "extracting": "Đang giải nén {{file}}…",
+    "speed": "{{speed}} · còn khoảng {{eta}}",
+    "resumeHint": "Nếu bị gián đoạn, bấm Thử lại để tải tiếp phần còn thiếu.",
+    "noPack": "Chưa có gói runtime cho máy này trong manifest. Kiểm tra kết nối mạng hoặc đặt biến SR_RUNTIME_MANIFEST.",
+    "failed": "Tải thất bại",
+    "cancelled": "Đã huỷ tải",
+    "continue": "Tiếp tục"
+  },
+  "remover": {
+    "dropTitle": "Kéo-thả video vào đây",
+    "dropHint": "hoặc",
+    "chooseVideo": "Chọn video",
+    "unsupported": "Định dạng không hỗ trợ: {{name}}",
+    "probing": "Đang đọc thông tin video…",
+    "changeVideo": "Đổi video",
+    "videoInfo": "{{w}}×{{h}} · {{fps}} fps · {{duration}} · {{codec}}",
+    "time": "Thời điểm",
+    "drawHint": "Kéo trên khung hình để vẽ vùng mới; kéo vùng để di chuyển, kéo góc để đổi kích thước."
+  },
+  "regions": {
+    "title": "Vùng cần xoá",
+    "empty": "Chưa có vùng nào. Thêm vùng Phụ đề hoặc Logo.",
+    "addSubtitle": "+ Phụ đề",
+    "addLogo": "+ Logo",
+    "kinds": { "subtitle": "Phụ đề", "static_logo": "Logo tĩnh", "moving_watermark": "Watermark động" },
+    "properties": "Thuộc tính",
+    "kind": "Loại",
+    "position": "Vị trí (x, y, rộng, cao)"
+  },
+  "quality": {
+    "title": "Chất lượng",
+    "fast": "Nhanh",
+    "balanced": "Cân bằng",
+    "high": "Chất lượng cao",
+    "fastHint": "STTN cho phụ đề, OpenCV cho logo",
+    "balancedHint": "STTN cho phụ đề, LAMA cho logo (mặc định)",
+    "highHint": "ProPainter — có ở bản sau"
+  },
+  "job": {
+    "process": "Xử lý",
+    "needRegion": "Thêm ít nhất một vùng để xử lý",
+    "queued": "Đang chờ…",
+    "running": "Đang xử lý {{percent}}%",
+    "stats": "{{fps}} fps · còn {{eta}}",
+    "done": "Xong!",
+    "failed": "Xử lý thất bại",
+    "cancelled": "Đã huỷ",
+    "output": "Lưu tại: {{path}}",
+    "showResult": "Mở thư mục kết quả"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "outputDir": "Thư mục lưu kết quả",
+    "sameAsSource": "Cùng thư mục với video gốc",
+    "nameTemplate": "Mẫu tên file",
+    "nameTemplateHint": "{name} = tên gốc, {ext} = đuôi file",
+    "encoder": "Bộ mã hoá video",
+    "encoders": {
+      "auto": "Tự động (ưu tiên phần cứng)",
+      "libx264": "x264 (phần mềm)",
+      "h264_videotoolbox": "VideoToolbox (macOS)",
+      "h264_nvenc": "NVENC (NVIDIA)"
+    },
+    "device": "Thiết bị xử lý",
+    "devices": { "auto": "Tự động", "gpu": "GPU", "cpu": "CPU" },
+    "language": "Ngôn ngữ",
+    "engine": "Engine",
+    "engineVersion": "Phiên bản",
+    "engineDevice": "Thiết bị",
+    "ffmpeg": "ffmpeg",
+    "restartEngine": "Khởi động lại engine",
+    "logs": "Log"
+  }
+}

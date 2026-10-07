@@ -1,0 +1,116 @@
+{
+  "app": { "name": "SubtitleRemover" },
+  "tools": { "remover": "去字幕/水印", "settings": "设置" },
+  "common": {
+    "cancel": "取消",
+    "retry": "重试",
+    "close": "关闭",
+    "delete": "删除",
+    "browse": "选择…",
+    "reset": "重置",
+    "openFolder": "打开文件夹",
+    "loading": "加载中…",
+    "error": "错误"
+  },
+  "engine": {
+    "starting": "正在启动处理引擎…",
+    "startingHint": "首次启动可能需要约一分钟。",
+    "crashed": "引擎意外停止，正在重启…",
+    "failed": "引擎无法启动",
+    "openLogs": "打开日志文件夹",
+    "stopped": "引擎未运行"
+  },
+  "setup": {
+    "title": "首次设置",
+    "intro": "SubtitleRemover 需要下载适合您电脑的运行环境和 AI 模型，只需一次。",
+    "hardware": "硬件",
+    "gpu": "GPU",
+    "pack": "运行环境包",
+    "packs": {
+      "mac-arm64-mps": "macOS Apple Silicon（Metal GPU）",
+      "win-x64-cuda": "Windows + NVIDIA（CUDA）",
+      "win-x64-directml": "Windows + AMD/Intel（DirectML）",
+      "win-x64-cpu": "Windows（仅 CPU，较慢）"
+    },
+    "recommended": "推荐",
+    "devRuntime": "开发模式：使用 engine/.venv",
+    "models": "模型",
+    "present": "已安装",
+    "missing": "需下载",
+    "downloadSize": "需下载：{{size}}",
+    "download": "下载",
+    "downloading": "正在下载 {{file}}",
+    "extracting": "正在解压 {{file}}…",
+    "speed": "{{speed}} · 约剩 {{eta}}",
+    "resumeHint": "如中断，点击重试即可继续下载。",
+    "noPack": "清单中没有适合本机的运行环境包。请检查网络或设置 SR_RUNTIME_MANIFEST。",
+    "failed": "下载失败",
+    "cancelled": "已取消下载",
+    "continue": "继续"
+  },
+  "remover": {
+    "dropTitle": "将视频拖到这里",
+    "dropHint": "或",
+    "chooseVideo": "选择视频",
+    "unsupported": "不支持的格式：{{name}}",
+    "probing": "正在读取视频信息…",
+    "changeVideo": "更换视频",
+    "videoInfo": "{{w}}×{{h}} · {{fps}} fps · {{duration}} · {{codec}}",
+    "time": "时间",
+    "drawHint": "在画面上拖动绘制新区域；拖动区域可移动，拖动角可调整大小。"
+  },
+  "regions": {
+    "title": "要去除的区域",
+    "empty": "还没有区域。请添加字幕或水印区域。",
+    "addSubtitle": "+ 字幕",
+    "addLogo": "+ 水印",
+    "kinds": { "subtitle": "字幕", "static_logo": "静态水印", "moving_watermark": "动态水印" },
+    "properties": "属性",
+    "kind": "类型",
+    "position": "位置（x, y, 宽, 高）"
+  },
+  "quality": {
+    "title": "质量",
+    "fast": "快速",
+    "balanced": "均衡",
+    "high": "高质量",
+    "fastHint": "字幕用 STTN，水印用 OpenCV",
+    "balancedHint": "字幕用 STTN，水印用 LAMA（默认）",
+    "highHint": "ProPainter — 后续版本提供"
+  },
+  "job": {
+    "process": "开始处理",
+    "needRegion": "请至少添加一个区域",
+    "queued": "等待中…",
+    "running": "处理中 {{percent}}%",
+    "stats": "{{fps}} fps · 剩余 {{eta}}",
+    "done": "完成！",
+    "failed": "处理失败",
+    "cancelled": "已取消",
+    "output": "保存到：{{path}}",
+    "showResult": "在文件夹中显示"
+  },
+  "settings": {
+    "title": "设置",
+    "outputDir": "输出文件夹",
+    "sameAsSource": "与源视频相同的文件夹",
+    "nameTemplate": "文件名模板",
+    "nameTemplateHint": "{name} = 原文件名，{ext} = 扩展名",
+    "encoder": "视频编码器",
+    "encoders": {
+      "auto": "自动（优先硬件）",
+      "libx264": "x264（软件）",
+      "h264_videotoolbox": "VideoToolbox（macOS）",
+      "h264_nvenc": "NVENC（NVIDIA）"
+    },
+    "device": "处理设备",
+    "devices": { "auto": "自动", "gpu": "GPU", "cpu": "CPU" },
+    "language": "语言",
+    "engine": "引擎",
+    "engineVersion": "版本",
+    "engineDevice": "设备",
+    "ffmpeg": "ffmpeg",
+    "restartEngine": "重启引擎",
+    "logs": "日志"
+  }
+}

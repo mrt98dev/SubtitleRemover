@@ -152,7 +152,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - `tools.ts`: `ToolDef { id; icon; labelKey; component; position: "top"|"bottom" }`; v1: `remover` (🧹, top), `settings` (⚙️, bottom).
 - i18n: vi mặc định, en, zh; ngôn ngữ theo settings.
 - Test: ba file ngôn ngữ cùng tập key (đệ quy); registry id duy nhất, mọi `labelKey` có trong vi.json.
-- [ ] → commit `feat(app): shell with tool sidebar and i18n (vi/en/zh)`.
+- [x] → commit `feat(app): shell with tool sidebar and i18n (vi/en/zh)`.
 
 ### Task 10: apiClient + useEngine
 

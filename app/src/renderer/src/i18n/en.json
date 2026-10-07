@@ -1,0 +1,116 @@
+{
+  "app": { "name": "SubtitleRemover" },
+  "tools": { "remover": "Remove sub/logo", "settings": "Settings" },
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "close": "Close",
+    "delete": "Delete",
+    "browse": "Browse…",
+    "reset": "Reset",
+    "openFolder": "Open folder",
+    "loading": "Loading…",
+    "error": "Error"
+  },
+  "engine": {
+    "starting": "Starting the processing engine…",
+    "startingHint": "The first start can take about a minute.",
+    "crashed": "The engine stopped unexpectedly, restarting…",
+    "failed": "The engine could not start",
+    "openLogs": "Open log folder",
+    "stopped": "Engine is not running"
+  },
+  "setup": {
+    "title": "First-time setup",
+    "intro": "SubtitleRemover needs to download a runtime and AI models matching your computer. This only happens once.",
+    "hardware": "Hardware",
+    "gpu": "GPU",
+    "pack": "Runtime pack",
+    "packs": {
+      "mac-arm64-mps": "macOS Apple Silicon (Metal GPU)",
+      "win-x64-cuda": "Windows + NVIDIA (CUDA)",
+      "win-x64-directml": "Windows + AMD/Intel (DirectML)",
+      "win-x64-cpu": "Windows (CPU only, slow)"
+    },
+    "recommended": "recommended",
+    "devRuntime": "Dev mode: using engine/.venv",
+    "models": "Models",
+    "present": "installed",
+    "missing": "to download",
+    "downloadSize": "Download size: {{size}}",
+    "download": "Download",
+    "downloading": "Downloading {{file}}",
+    "extracting": "Extracting {{file}}…",
+    "speed": "{{speed}} · about {{eta}} left",
+    "resumeHint": "If interrupted, press Retry to resume where it stopped.",
+    "noPack": "No runtime pack for this computer in the manifest. Check your network or set SR_RUNTIME_MANIFEST.",
+    "failed": "Download failed",
+    "cancelled": "Download cancelled",
+    "continue": "Continue"
+  },
+  "remover": {
+    "dropTitle": "Drop videos here",
+    "dropHint": "or",
+    "chooseVideo": "Choose video",
+    "unsupported": "Unsupported format: {{name}}",
+    "probing": "Reading video information…",
+    "changeVideo": "Change video",
+    "videoInfo": "{{w}}×{{h}} · {{fps}} fps · {{duration}} · {{codec}}",
+    "time": "Time",
+    "drawHint": "Drag on the frame to draw a new region; drag a region to move it, drag a corner to resize."
+  },
+  "regions": {
+    "title": "Regions to remove",
+    "empty": "No regions yet. Add a Subtitle or Logo region.",
+    "addSubtitle": "+ Subtitle",
+    "addLogo": "+ Logo",
+    "kinds": { "subtitle": "Subtitle", "static_logo": "Static logo", "moving_watermark": "Moving watermark" },
+    "properties": "Properties",
+    "kind": "Type",
+    "position": "Position (x, y, width, height)"
+  },
+  "quality": {
+    "title": "Quality",
+    "fast": "Fast",
+    "balanced": "Balanced",
+    "high": "High quality",
+    "fastHint": "STTN for subtitles, OpenCV for logos",
+    "balancedHint": "STTN for subtitles, LAMA for logos (default)",
+    "highHint": "ProPainter — coming in a later version"
+  },
+  "job": {
+    "process": "Process",
+    "needRegion": "Add at least one region to process",
+    "queued": "Waiting…",
+    "running": "Processing {{percent}}%",
+    "stats": "{{fps}} fps · {{eta}} left",
+    "done": "Done!",
+    "failed": "Processing failed",
+    "cancelled": "Cancelled",
+    "output": "Saved to: {{path}}",
+    "showResult": "Show result in folder"
+  },
+  "settings": {
+    "title": "Settings",
+    "outputDir": "Output folder",
+    "sameAsSource": "Same folder as the source video",
+    "nameTemplate": "File name template",
+    "nameTemplateHint": "{name} = original name, {ext} = extension",
+    "encoder": "Video encoder",
+    "encoders": {
+      "auto": "Auto (prefer hardware)",
+      "libx264": "x264 (software)",
+      "h264_videotoolbox": "VideoToolbox (macOS)",
+      "h264_nvenc": "NVENC (NVIDIA)"
+    },
+    "device": "Processing device",
+    "devices": { "auto": "Auto", "gpu": "GPU", "cpu": "CPU" },
+    "language": "Language",
+    "engine": "Engine",
+    "engineVersion": "Version",
+    "engineDevice": "Device",
+    "ffmpeg": "ffmpeg",
+    "restartEngine": "Restart engine",
+    "logs": "Logs"
+  }
+}
