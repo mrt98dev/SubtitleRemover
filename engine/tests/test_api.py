@@ -121,3 +121,45 @@ def test_proxy_and_file_serving(client, sample_video, settings):
     assert rr.status_code == 206 and len(rr.content) == 100
     assert client.get("/media/file", params={"path": path, "token": "bad"}).status_code == 401
     assert client.get("/media/file", params={"path": str(sample_video), "token": TOKEN}).status_code == 403
+
+
+def test_preview_job(client, sample_video, tmp_path):
+    spec = {"source": str(sample_video), "output": str(tmp_path / "o.mp4"), "quality": "fast",
+            "regions": [{"id": "l", "kind": "static_logo", "bbox": list(LOGO_BBOX), "time_range": [0.0, 0.5]}]}
+    r = client.post("/remover/preview", json={"spec": spec, "t": 0.2, "duration": 1.0}, headers=H)
+    assert r.status_code == 201 and r.json()["kind"] == "preview"
+    j = _wait_job(client, r.json()["id"])
+    assert j["status"] == "done", j["error"]
+    res = j["result"]
+    assert res["start"] == 0.0 and abs(res["end"] - 1.0) < 1e-6
+    for k in ("before", "after"):
+        assert client.get("/media/file", params={"path": res[k], "token": TOKEN}).status_code == 200
+    assert not (tmp_path / "o.mp4").exists()  # preview không ghi output thật
+
+
+def test_detect_subtitles_job(client, sample_video, monkeypatch):
+    from vsr_engine.inpaint.registry import InpainterPool
+
+    class Det:
+        def detect(self, img):
+            return [(10, img.shape[0] - 20, 50, 12)]
+
+    monkeypatch.setattr(InpainterPool, "text_detector", lambda self: Det())
+    r = client.post("/remover/detect-subtitles", json={"path": str(sample_video), "samples": 5}, headers=H)
+    j = _wait_job(client, r.json()["id"])
+    assert j["status"] == "done" and len(j["result"]["samples"]) == 5
+    x, y, w, h = j["result"]["suggested"]
+    assert y + h >= 228 and y > 120
+
+
+def test_detect_requires_model(client, sample_video):
+    r = client.post("/remover/detect-subtitles", json={"path": str(sample_video)}, headers=H)
+    assert r.status_code == 400 and "OCR" in r.json()["detail"]
+
+
+def test_refine_logo_endpoint(client, sample_video):
+    r = client.post("/remover/refine-logo", json={"path": str(sample_video), "bbox": [230, 180, 80, 50]}, headers=H)
+    assert r.status_code == 200
+    body = r.json()
+    assert set(body) == {"mask", "coverage"}
+    assert client.post("/remover/refine-logo", json={"path": str(sample_video)}, headers=H).status_code == 422

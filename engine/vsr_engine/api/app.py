@@ -19,7 +19,8 @@ from vsr_engine.media.probe import probe
 from vsr_engine.media.proxy import make_proxy, proxy_path
 from vsr_engine.media.reader import read_frame_jpeg
 from vsr_engine.pipeline import run_removal
-from vsr_engine.project import RemoveSpec
+from vsr_engine.project import DetectRequest, PreviewRequest, RefineRequest, RemoveSpec
+from vsr_engine.remover_jobs import run_detect, run_preview, run_refine
 from vsr_engine.system import hardware_info
 
 
@@ -115,6 +116,26 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
     @app.post("/remover/jobs", status_code=201, dependencies=[Depends(auth)])
     def remover_submit(spec: RemoveSpec):
         return jobs().submit(spec).to_dict()
+
+    @app.post("/remover/preview", status_code=201, dependencies=[Depends(auth)])
+    def remover_preview(req: PreviewRequest):
+        def run(_spec, on_progress, cancel):
+            return run_preview(req, settings, pool, on_progress, cancel)
+
+        return jobs().submit(req, kind="preview", runner=run).to_dict()
+
+    @app.post("/remover/detect-subtitles", status_code=201, dependencies=[Depends(auth)])
+    def remover_detect(req: DetectRequest):
+        detector = pool.text_detector()  # thiếu model → 400 ngay, không đợi job
+
+        def run(_spec, on_progress, cancel):
+            return run_detect(req, settings, detector, on_progress)
+
+        return jobs().submit(req, kind="detect", runner=run).to_dict()
+
+    @app.post("/remover/refine-logo", dependencies=[Depends(auth)])
+    def remover_refine(req: RefineRequest):
+        return run_refine(req, settings)
 
     @app.get("/jobs", dependencies=[Depends(auth)])
     def jobs_list():

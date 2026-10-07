@@ -39,3 +39,22 @@ class RemoveSpec(BaseModel):
         if any(r.kind == "moving_watermark" for r in self.regions):
             raise ValueError("moving_watermark chưa hỗ trợ trong phiên bản này")
         return self
+
+
+class PreviewRequest(BaseModel):
+    spec: RemoveSpec
+    t: float = 0.0              # giây: tâm đoạn preview
+    duration: float = Field(5.0, gt=0, le=30)
+
+
+class DetectRequest(BaseModel):
+    path: str
+    bbox: tuple[int, int, int, int] | None = None   # None = toàn khung
+    time_range: tuple[float, float] | None = None
+    samples: int = Field(40, ge=3, le=300)
+
+
+class RefineRequest(BaseModel):
+    path: str
+    bbox: tuple[int, int, int, int]
+    time_range: tuple[float, float] | None = None

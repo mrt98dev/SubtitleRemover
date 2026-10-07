@@ -112,7 +112,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 - `POST /remover/refine-logo` → đồng bộ `{mask: b64|null, coverage}`.
 - `RemoveSpec` vẫn từ chối `moving_watermark` và `high` (GĐ3).
 - Test: preview job done, hai file tồn tại, thời lượng ≈ 5s (clip ở đầu video bị cắt về 0); detect với detector giả; refine trả mask cho clip mẫu; 422 khi thiếu field.
-- [ ] → commit `feat(engine): preview, subtitle detection and logo refine endpoints`.
+- [x] → commit `feat(engine): preview, subtitle detection and logo refine endpoints`.
 
 ### Task 8: App — kiểu, apiClient, manifest, version
 
