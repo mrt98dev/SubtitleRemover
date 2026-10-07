@@ -113,12 +113,22 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
         await ws.accept()
         q: asyncio.Queue = asyncio.Queue()
         subscribers.add(q)
-        try:
+
+        async def pump() -> None:
             while True:
                 await ws.send_json(await q.get())
-        except WebSocketDisconnect:
+
+        # Chờ song song: gửi event và nhận "disconnect" — nếu chỉ chờ queue, client ngắt sẽ
+        # không được phát hiện và handler treo mãi (chặn cả lúc shutdown).
+        sender = asyncio.create_task(pump())
+        sender.add_done_callback(lambda t: t.cancelled() or t.exception())  # tránh cảnh báo lỗi không ai đọc
+        try:
+            while (await ws.receive())["type"] != "websocket.disconnect":
+                pass
+        except (WebSocketDisconnect, RuntimeError):
             pass
         finally:
+            sender.cancel()
             subscribers.discard(q)
 
     return app

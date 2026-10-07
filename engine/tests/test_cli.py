@@ -41,3 +41,25 @@ def test_serve_announces_port():
     finally:
         p.terminate()
         p.wait(10)
+
+
+def test_serve_websocket_events():
+    """Server thật (uvicorn) phải nâng cấp được WebSocket /jobs/events (cần thư viện websockets)."""
+    import asyncio
+
+    import websockets
+
+    env = {**os.environ, "VSR_TOKEN": "abc"}
+    p = subprocess.Popen([sys.executable, "-m", "vsr_engine", "serve", "--device", "cpu"],
+                         stdout=subprocess.PIPE, text=True, env=env)
+    try:
+        port = json.loads(p.stdout.readline())["port"]
+
+        async def check():
+            async with websockets.connect(f"ws://127.0.0.1:{port}/jobs/events?token=abc"):
+                return True
+
+        assert asyncio.run(asyncio.wait_for(check(), 10))
+    finally:
+        p.terminate()
+        p.wait(10)
