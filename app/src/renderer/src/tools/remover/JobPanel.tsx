@@ -79,6 +79,7 @@ export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element
               <>
                 <strong style={{ color: 'var(--danger)' }}>{t('job.failed')}</strong>
                 {job.error && <pre className="error-box">{job.error}</pre>}
+                <button onClick={() => void window.api.exportReport()}>{t('settings.exportReport')}</button>
               </>
             )}
           </div>

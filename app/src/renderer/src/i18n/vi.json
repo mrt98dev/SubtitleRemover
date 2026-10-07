@@ -71,6 +71,7 @@
     "close": "Đóng preview",
     "failed": "Preview thất bại"
   },
+  "update": {"ready": "Đã có bản {{version}}.", "downloading": "Đang tải bản cập nhật {{version}}…", "restart": "Khởi động lại để cập nhật"},
   "remover": {
     "dropTitle": "Kéo-thả video vào đây",
     "dropHint": "hoặc",
@@ -137,11 +138,14 @@
     "device": "Thiết bị xử lý",
     "devices": { "auto": "Tự động", "gpu": "GPU", "cpu": "CPU" },
     "language": "Ngôn ngữ",
+    "autoUpdate": "Tự động cập nhật app",
+    "checkUpdate": "Kiểm tra cập nhật",
     "engine": "Engine",
     "engineVersion": "Phiên bản",
     "engineDevice": "Thiết bị",
     "ffmpeg": "ffmpeg",
     "restartEngine": "Khởi động lại engine",
-    "logs": "Log"
+    "logs": "Log",
+    "exportReport": "Xuất báo cáo lỗi"
   }
 }

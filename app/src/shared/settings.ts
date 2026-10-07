@@ -6,7 +6,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   encoder: 'auto',
   device: 'auto',
   language: 'vi',
-  runtimePack: null
+  runtimePack: null,
+  autoUpdate: true
 }
 
 const ENCODERS: Encoder[] = ['auto', 'libx264', 'h264_videotoolbox', 'h264_nvenc']
@@ -25,6 +26,7 @@ export function sanitizeSettings(raw: unknown, base: AppSettings = DEFAULT_SETTI
     encoder: pick(r.encoder, ENCODERS, base.encoder),
     device: pick(r.device, DEVICES, base.device),
     language: pick(r.language, LANGUAGES, base.language),
-    runtimePack: r.runtimePack === null ? null : pick(r.runtimePack, PACKS, base.runtimePack)
+    runtimePack: r.runtimePack === null ? null : pick(r.runtimePack, PACKS, base.runtimePack),
+    autoUpdate: typeof r.autoUpdate === 'boolean' ? r.autoUpdate : base.autoUpdate
   }
 }

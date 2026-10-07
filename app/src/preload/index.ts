@@ -22,7 +22,12 @@ const api: Api = {
   showItem: (p) => ipcRenderer.invoke(IPC.showItem, p),
   openPath: (p) => ipcRenderer.invoke(IPC.openPath, p),
   appInfo: () => ipcRenderer.invoke(IPC.appInfo),
-  getPathForFile: (file) => webUtils.getPathForFile(file)
+  getPathForFile: (file) => webUtils.getPathForFile(file),
+  getUpdateStatus: () => ipcRenderer.invoke(IPC.updateGet),
+  checkForUpdates: () => ipcRenderer.invoke(IPC.updateCheck),
+  installUpdate: () => ipcRenderer.invoke(IPC.updateInstall),
+  onUpdateStatus: (cb) => on(IPC.updateStatus, cb),
+  exportReport: () => ipcRenderer.invoke(IPC.exportReport)
 }
 
 contextBridge.exposeInMainWorld('api', api)

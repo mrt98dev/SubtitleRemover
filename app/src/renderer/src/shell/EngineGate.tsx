@@ -18,6 +18,7 @@ export default function EngineGate({ children }: { children: React.ReactNode }):
               {t('common.retry')}
             </button>
             <button onClick={async () => void window.api.openPath((await window.api.appInfo()).logsDir)}>{t('engine.openLogs')}</button>
+            <button onClick={() => void window.api.exportReport()}>{t('settings.exportReport')}</button>
           </div>
         </div>
       ) : (

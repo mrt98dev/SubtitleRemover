@@ -1,4 +1,4 @@
-import type { AppInfo, AppSettings, EngineState, PackId, RuntimeStatus, SetupProgress } from './types'
+import type { AppInfo, AppSettings, EngineState, PackId, RuntimeStatus, SetupProgress, UpdateStatus } from './types'
 
 /** API mà preload expose cho renderer qua `window.api`. */
 export interface Api {
@@ -17,6 +17,11 @@ export interface Api {
   openPath(path: string): Promise<string>
   appInfo(): Promise<AppInfo>
   getPathForFile(file: File): string
+  getUpdateStatus(): Promise<UpdateStatus>
+  checkForUpdates(): Promise<UpdateStatus>
+  installUpdate(): Promise<void>
+  onUpdateStatus(cb: (s: UpdateStatus) => void): () => void
+  exportReport(): Promise<string | null> // đường dẫn file zip đã lưu, null nếu huỷ
 }
 
 export const IPC = {
@@ -33,7 +38,12 @@ export const IPC = {
   chooseDir: 'dialog:chooseDir',
   showItem: 'shell:showItem',
   openPath: 'shell:openPath',
-  appInfo: 'app:info'
+  appInfo: 'app:info',
+  updateStatus: 'update:status',
+  updateGet: 'update:get',
+  updateCheck: 'update:check',
+  updateInstall: 'update:install',
+  exportReport: 'report:export'
 } as const
 
 export const VIDEO_EXTENSIONS = ['mp4', 'mov', 'mkv', 'avi', 'webm', 'm4v', 'flv', 'wmv', 'ts', 'mts', 'm2ts', 'mpg', 'mpeg', '3gp']

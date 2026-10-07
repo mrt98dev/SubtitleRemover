@@ -100,7 +100,15 @@ export interface AppSettings {
   device: DevicePref
   language: Language
   runtimePack: PackId | null // null = tự chọn theo phần cứng
+  autoUpdate: boolean // tự kiểm tra/tải cập nhật app (chỉ bản đóng gói)
 }
+
+export type UpdateStatus =
+  | { state: 'idle' }
+  | { state: 'checking' }
+  | { state: 'available'; version: string }
+  | { state: 'downloaded'; version: string }
+  | { state: 'error'; message: string }
 
 export type EngineStatus = 'stopped' | 'starting' | 'ready' | 'crashed' | 'failed'
 

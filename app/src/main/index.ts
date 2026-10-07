@@ -1,7 +1,10 @@
 import { app, BrowserWindow, shell } from 'electron'
 import { join } from 'node:path'
 import { Controller } from './controller'
-import { registerIpc } from './ipc'
+import { autoUpdater } from 'electron-updater'
+import { IPC } from '@shared/api'
+import { registerIpc, sendToWindow } from './ipc'
+import { initUpdater, type Updater, type UpdaterLike } from './updater'
 import { Logger } from './log'
 import { appPaths } from './paths'
 
@@ -10,6 +13,7 @@ if (process.env.SR_USER_DATA) app.setPath('userData', process.env.SR_USER_DATA)
 const SMOKE = process.env.SR_SMOKE === '1'
 
 let win: BrowserWindow | null = null
+let updater: Updater | null = null
 
 function createWindow(log: Logger): BrowserWindow {
   const w = new BrowserWindow({
@@ -70,8 +74,14 @@ if (!app.requestSingleInstanceLock() && !SMOKE) {
       log.error('init lỗi', e)
       if (SMOKE) app.exit(1)
     }
-    registerIpc(ctl, () => win)
+    registerIpc(ctl, () => win, () => updater)
     win = createWindow(log)
+    updater = initUpdater(
+      autoUpdater as unknown as UpdaterLike,
+      { packaged: app.isPackaged, smoke: SMOKE, enabled: ctl.settings.get().autoUpdate, env: process.env },
+      (s) => sendToWindow(win, IPC.updateStatus, s),
+      (m) => log.info(m)
+    )
     if (!SMOKE && ctl.runtime) void ctl.startEngine()
   })
 

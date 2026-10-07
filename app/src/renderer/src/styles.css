@@ -152,3 +152,4 @@ label { display: flex; flex-direction: column; gap: 4px; }
 .preview-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .preview-bar .seg { display: inline-flex; gap: 0; }
 .preview-bar .seg button.active { background: var(--accent, #4f8cff); color: #fff; }
+.update-banner { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg-3); border-bottom: 1px solid var(--border); }

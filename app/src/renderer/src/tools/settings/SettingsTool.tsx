@@ -91,6 +91,13 @@ export default function SettingsTool(): React.JSX.Element {
             ))}
           </select>
         </label>
+        <label className="row">
+          <input type="checkbox" checked={settings.autoUpdate} onChange={(e) => void update({ autoUpdate: e.target.checked })} />
+          <span>{t('settings.autoUpdate')}</span>
+          <button type="button" onClick={() => void window.api.checkForUpdates()}>
+            {t('settings.checkUpdate')}
+          </button>
+        </label>
       </div>
 
       <div className="card">
@@ -112,6 +119,7 @@ export default function SettingsTool(): React.JSX.Element {
         <div className="row" style={{ marginTop: 12 }}>
           <button onClick={() => void window.api.restartEngine()}>{t('settings.restartEngine')}</button>
           {app && <button onClick={() => void window.api.openPath(app.logsDir)}>{t('settings.logs')}</button>}
+          <button onClick={() => void window.api.exportReport()}>{t('settings.exportReport')}</button>
         </div>
       </div>
     </div>

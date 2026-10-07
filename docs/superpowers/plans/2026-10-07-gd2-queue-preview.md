@@ -144,14 +144,14 @@ app/resources/runtime-manifest.json   # + ppocr-det
 
 **Files:** `app/src/main/updater.ts`, `ipc.ts`, `shared/settings.ts` (`autoUpdate: true`), `shell/UpdateBanner.tsx`, `SettingsTool.tsx`, `package.json` (+electron-updater), `tests/updater.test.ts`.
 - `shouldCheckForUpdates({packaged, smoke, enabled, env})` (test); `initUpdater(...)`: `autoDownload`, sự kiện `update-available|downloaded|error` → IPC `update:status`; `update:install` → `quitAndInstall`; `update:check`.
-- [ ] → commit `feat(app): auto-update via electron-updater`.
+- [x] → commit `feat(app): auto-update via electron-updater`.
 
 ### Task 13: Xuất báo cáo lỗi
 
 **Files:** `app/src/main/report.ts`, `ipc.ts`, `preload`, `SettingsTool.tsx`, `EngineGate.tsx` (nút trong màn lỗi), `JobPanel.tsx` (khi job lỗi), `tests/report.test.ts`.
 - `buildReport({logsDir, system, maxLogs}) -> Uint8Array` (zip fflate: `system.json`, `logs/*.log` 5 file mới nhất); IPC `report:export` → hộp thoại lưu `SubtitleRemover-report-<ts>.zip`.
 - Test: zip giải nén ra đúng file, chỉ 5 log mới nhất, system.json parse được.
-- [ ] → commit `feat(app): export error report`.
+- [x] → commit `feat(app): export error report`.
 
 ### Task 14: Cổng chất lượng + runtime pack 0.2.0 + ghi chú
 

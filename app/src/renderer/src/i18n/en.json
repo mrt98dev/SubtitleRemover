@@ -71,6 +71,7 @@
     "close": "Close preview",
     "failed": "Preview failed"
   },
+  "update": {"ready": "Version {{version}} is ready.", "downloading": "Downloading update {{version}}…", "restart": "Restart to update"},
   "remover": {
     "dropTitle": "Drop videos here",
     "dropHint": "or",
@@ -137,11 +138,14 @@
     "device": "Processing device",
     "devices": { "auto": "Auto", "gpu": "GPU", "cpu": "CPU" },
     "language": "Language",
+    "autoUpdate": "Update the app automatically",
+    "checkUpdate": "Check for updates",
     "engine": "Engine",
     "engineVersion": "Version",
     "engineDevice": "Device",
     "ffmpeg": "ffmpeg",
     "restartEngine": "Restart engine",
-    "logs": "Logs"
+    "logs": "Logs",
+    "exportReport": "Export error report"
   }
 }

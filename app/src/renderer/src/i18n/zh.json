@@ -71,6 +71,7 @@
     "close": "关闭预览",
     "failed": "预览失败"
   },
+  "update": {"ready": "版本 {{version}} 已就绪。", "downloading": "正在下载更新 {{version}}…", "restart": "重启以更新"},
   "remover": {
     "dropTitle": "将视频拖到这里",
     "dropHint": "或",
@@ -137,11 +138,14 @@
     "device": "处理设备",
     "devices": { "auto": "自动", "gpu": "GPU", "cpu": "CPU" },
     "language": "语言",
+    "autoUpdate": "自动更新应用",
+    "checkUpdate": "检查更新",
     "engine": "引擎",
     "engineVersion": "版本",
     "engineDevice": "设备",
     "ffmpeg": "ffmpeg",
     "restartEngine": "重启引擎",
-    "logs": "日志"
+    "logs": "日志",
+    "exportReport": "导出错误报告"
   }
 }
