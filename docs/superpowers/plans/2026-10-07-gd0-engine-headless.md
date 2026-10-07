@@ -833,7 +833,7 @@ def build_mask(regions: list[Region], size: tuple[int, int], dilate_px: int) -> 
 
 Logic: duyệt frame theo thứ tự; `key_fn(idx)` trả về khoá (frozenset id Region active, rỗng = passthrough). Frame liên tiếp cùng khoá được gom, tối đa `chunk_size`. Chunk tiếp nối cùng khoá nhận `overlap` frame gốc cuối của chunk trước làm context (inpainter chạy trên context+frames, chỉ giữ phần frames).
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_segments.py`:
 ```python
@@ -876,7 +876,7 @@ def test_segment_is_dataclass():
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/segments.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/segments.py`:
 ```python
 from collections.abc import Callable, Hashable, Iterator
 from dataclasses import dataclass, field
@@ -917,8 +917,8 @@ def segment_stream(
         yield Segment(buf_key, context, buf, buf_start)
 ```
 
-- [ ] **Step 3: Chạy test** → `4 passed`.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): chunked frame segmentation with context overlap"`
+- [x] **Step 3: Chạy test** → `4 passed`.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): chunked frame segmentation with context overlap"`
 
 ---
 
