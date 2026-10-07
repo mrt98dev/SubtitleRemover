@@ -21,6 +21,7 @@ interface Props {
   onSelect: (id: string | null) => void
   onChange: (id: string, bbox: Bbox) => void
   onCreate: (bbox: Bbox) => void
+  brushMode?: 'add' | 'erase' | null
 }
 
 type Drag =
@@ -125,6 +126,22 @@ export default function Viewer(props: Props): React.JSX.Element {
     setDrag(null)
   }
 
+  const getBboxForTime = (r: Region, t: number): Bbox => {
+    if (r.kind === 'moving_watermark' && r.track && r.track.length > 0) {
+      let closest = r.track[0]
+      let minDiff = Math.abs(r.track[0].t - t)
+      for (const pt of r.track) {
+        const diff = Math.abs(pt.t - t)
+        if (diff < minDiff) {
+          closest = pt
+          minDiff = diff
+        }
+      }
+      return closest.bbox as Bbox
+    }
+    return r.bbox
+  }
+
   const box = (b: Bbox): React.CSSProperties => ({ left: b[0] / scale, top: b[1] / scale, width: b[2] / scale, height: b[3] / scale })
   const drawing = drag?.mode === 'draw' ? normalizeRect(drag.x0, drag.y0, drag.x1, drag.y1) : null
 
@@ -145,8 +162,10 @@ export default function Viewer(props: Props): React.JSX.Element {
           (imageUrl ?? frame) && <img src={imageUrl ?? frame!} alt="" draggable={false} />
         )}
         <div className="overlay" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}>
-          {(hideRegions ? [] : regions).map((r) => (
-            <div key={r.id} data-region={r.id} className={`rbox ${r.kind}${r.id === selectedId ? ' selected' : ''}`} style={box(r.bbox)}>
+          {(hideRegions ? [] : regions).map((r) => {
+            const b = getBboxForTime(r, time)
+            return (
+            <div key={r.id} data-region={r.id} className={`rbox ${r.kind}${r.id === selectedId ? ' selected' : ''}`} style={box(b)}>
               {r.mask && (
                 <div
                   className="rmask"
@@ -169,7 +188,7 @@ export default function Viewer(props: Props): React.JSX.Element {
                   )
                 })}
             </div>
-          ))}
+          )})}
           {drawing && <div className="rbox selected" style={box(drawing)} />}
         </div>
       </div>

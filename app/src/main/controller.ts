@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { app } from 'electron'
 import { engineDeviceArg } from '@shared/device'
 import type { AppSettings, EngineState, PackId, RuntimeStatus, SetupProgress } from '@shared/types'
@@ -38,6 +39,20 @@ export class Controller {
       this.paths.bundledManifest
     ]
     const { manifest, source } = await loadManifest(sources)
+    
+    // Ưu tiên tải models từ trong bộ cài (nếu app được build all-in-one và models có sẵn trong resources)
+    for (const model of Object.values(manifest.models)) {
+      for (const file of model.files) {
+        if (file.parts) {
+          for (const [i, p] of file.parts.entries()) {
+            p.urls.unshift(`file://${join(this.paths.bundledModelsDir, file.path)}.p${i}`)
+          }
+        } else {
+          file.urls.unshift(`file://${join(this.paths.bundledModelsDir, file.path)}`)
+        }
+      }
+    }
+
     this.manifestSource = source
     this.log.info(`runtime manifest: ${source}; gpus: ${this.gpus.join(', ') || '-'}`)
     this.runtime = new RuntimeManager({
@@ -129,7 +144,14 @@ export class Controller {
       args: ['-m', 'vsr_engine', 'serve', '--device', device],
       cwd: this.paths.enginePath,
       env,
-      log: (l) => this.log.line(l)
+      log: (l) => {
+        this.log.line(l)
+        import('electron').then(({ BrowserWindow }) => {
+          BrowserWindow.getAllWindows().forEach((w) => {
+            if (!w.isDestroyed()) w.webContents.send('engineLog', l)
+          })
+        }).catch(() => {})
+      }
     })
     sc.on('status', (es: EngineState) => this.setEngine(es))
     this.sidecar = sc

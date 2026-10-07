@@ -6,6 +6,7 @@ export interface AppPaths {
   enginePath: string // thư mục chứa package vsr_engine (PYTHONPATH)
   bundledBin: string // ffmpeg/ffprobe đóng gói
   bundledManifest: string
+  bundledModelsDir: string // thư mục models đóng gói sẵn trong file cài đặt
   userManifest: string // userData/runtime-manifest.json (ghi đè, dùng để test pack build local)
   runtimeDir: string
   modelsDir: string
@@ -26,6 +27,7 @@ export function appPaths(): AppPaths {
     enginePath: packaged ? join(res, 'engine') : engineDev,
     bundledBin: packaged ? join(res, 'bin') : join(appRoot, 'resources', 'bin', `${process.platform}-${process.arch}`),
     bundledManifest: packaged ? join(res, 'runtime-manifest.json') : join(appRoot, 'resources', 'runtime-manifest.json'),
+    bundledModelsDir: packaged ? join(res, 'models') : join(appRoot, 'resources', 'models'),
     userManifest: join(userData, 'runtime-manifest.json'),
     runtimeDir: join(userData, 'runtime'),
     modelsDir: process.env.SR_MODELS_DIR ?? (packaged ? join(userData, 'models') : join(homedir(), '.subtitle-remover', 'models')),

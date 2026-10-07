@@ -14,6 +14,9 @@ extraResources:
     filter: ['**/*', '!**/__pycache__/**', '!**/*.pyc']
   - from: resources/runtime-manifest.json
     to: runtime-manifest.json
+  - from: resources/models
+    to: models
+    filter: ['**/*']
   - from: ../LICENSE
     to: LICENSE
   - from: ../NOTICE

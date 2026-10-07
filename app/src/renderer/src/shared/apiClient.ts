@@ -84,6 +84,8 @@ export function createApiClient(conn: EngineConn, fetchImpl: typeof fetch = fetc
     preview: (spec: RemoveSpec, t: number, duration = 5) => request<Job<PreviewResult>>('POST', '/remover/preview', { spec, t, duration }),
     detectSubtitles: (path: string, bbox?: Bbox | null, time_range?: [number, number] | null) =>
       request<Job<DetectResult>>('POST', '/remover/detect-subtitles', { path, bbox: bbox ?? null, time_range: time_range ?? null }),
+    trackWatermark: (path: string, bbox: Bbox, t: number) =>
+      request<Job<{ track: any[] }>>('POST', '/remover/track-watermark', { path, bbox, t }),
     refineLogo: (path: string, bbox: Bbox, time_range?: [number, number] | null) =>
       request<RefineResult>('POST', '/remover/refine-logo', { path, bbox, time_range: time_range ?? null }),
     listJobs: () => request<Job[]>('GET', '/jobs'),

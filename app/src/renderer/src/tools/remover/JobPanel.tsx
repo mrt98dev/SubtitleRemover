@@ -10,7 +10,7 @@ import { selectedItem, useRemover } from './store'
 const QUALITIES: { id: Quality; enabled: boolean }[] = [
   { id: 'fast', enabled: true },
   { id: 'balanced', enabled: true },
-  { id: 'high', enabled: false } // ProPainter: GĐ3
+  { id: 'high', enabled: true }
 ]
 
 export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element {

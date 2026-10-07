@@ -17,6 +17,7 @@ const api: Api = {
   getEngine: () => ipcRenderer.invoke(IPC.getEngine),
   restartEngine: () => ipcRenderer.invoke(IPC.restartEngine),
   onEngineStatus: (cb) => on(IPC.engineStatus, cb),
+  onEngineLog: (cb) => on('engineLog', cb),
   openVideos: () => ipcRenderer.invoke(IPC.openVideos),
   chooseDir: () => ipcRenderer.invoke(IPC.chooseDir),
   showItem: (p) => ipcRenderer.invoke(IPC.showItem, p),

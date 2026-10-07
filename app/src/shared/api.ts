@@ -11,6 +11,7 @@ export interface Api {
   getEngine(): Promise<EngineState>
   restartEngine(): Promise<EngineState>
   onEngineStatus(cb: (s: EngineState) => void): () => void
+  onEngineLog(cb: (line: string) => void): () => void
   openVideos(): Promise<string[]>
   chooseDir(): Promise<string | null>
   showItem(path: string): Promise<void>

@@ -60,6 +60,7 @@ export class Sidecar extends EventEmitter {
     const stderrTail: string[] = []
     createInterface({ input: child.stderr! }).on('line', (l) => {
       this.log(`[engine] ${l}`)
+      this.emit('log', `[engine] ${l}`)
       stderrTail.push(l)
       if (stderrTail.length > 20) stderrTail.shift()
     })
@@ -79,6 +80,7 @@ export class Sidecar extends EventEmitter {
 
       createInterface({ input: child.stdout! }).on('line', async (line) => {
         this.log(`[engine:out] ${line}`)
+        this.emit('log', `[engine:out] ${line}`)
         let msg: { event?: string; port?: number }
         try {
           msg = JSON.parse(line)

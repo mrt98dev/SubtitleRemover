@@ -5,7 +5,7 @@ import type { ApiClient } from '../../shared/apiClient'
 import { clampBbox } from '../../shared/geometry'
 import { selectedItem, useRemover } from './store'
 
-export const KINDS_V1: RegionKind[] = ['subtitle', 'static_logo']
+export const KINDS_V1: RegionKind[] = ['subtitle', 'static_logo', 'moving_watermark']
 
 export default function RegionsPanel({ api, disabled }: { api: ApiClient; disabled?: boolean }): React.JSX.Element {
   const { t } = useTranslation()
@@ -55,6 +55,28 @@ export default function RegionsPanel({ api, disabled }: { api: ApiClient; disabl
     }
   }
 
+  const track = async (): Promise<void> => {
+    if (!selected || !video) return
+    setBusy(true)
+    setNote(null)
+    try {
+      const tStart = store.currentTime
+      const job = await api.trackWatermark(video.path, selected.bbox, tStart)
+      const done = await waitJob(api, job.id)
+      const trackData = (done.result as any[]) ?? null
+      if (trackData && trackData.length > 0) {
+        updateRegion(selected.id, { track: trackData as any })
+        setNote('Đã dò xong watermark')
+      } else {
+        setNote('Không dò được watermark')
+      }
+    } catch (e) {
+      setNote((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const setBboxAt = (i: number, v: number): void => {
     if (!selected || !video || !Number.isFinite(v)) return
     const b = [...selected.bbox] as Bbox
@@ -74,6 +96,9 @@ export default function RegionsPanel({ api, disabled }: { api: ApiClient; disabl
           </button>
           <button disabled={disabled || !video} onClick={() => addRegion('static_logo')}>
             {t('regions.addLogo')}
+          </button>
+          <button disabled={disabled || !video} onClick={() => addRegion('moving_watermark')}>
+            Watermark động
           </button>
         </div>
         <div className="stack" style={{ marginTop: 8, gap: 2 }}>
@@ -153,6 +178,13 @@ export default function RegionsPanel({ api, disabled }: { api: ApiClient; disabl
                   {t('regions.unrefine')}
                 </button>
               )}
+            </div>
+          )}
+          {selected.kind === 'moving_watermark' && (
+            <div className="row">
+              <button disabled={disabled || busy} onClick={() => void track()}>
+                {busy ? 'Đang dò...' : 'Dò Watermark'}
+              </button>
             </div>
           )}
           {note && <span className="muted small">{note}</span>}

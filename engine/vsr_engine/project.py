@@ -14,6 +14,9 @@ class Region(BaseModel):
     time_range: tuple[float, float] | None = None  # [start, end) giây; None = cả video
     detect: Literal["auto", "fixed"] = "fixed"      # subtitle: auto = OCR dò chữ trong bbox theo frame
     mask: str | None = None                         # PNG base64 (vd. logo đã "Tinh chỉnh"), được resize về bbox
+    template: dict | None = None
+    track: list[dict] | None = None
+    maskEdits: list[dict] | None = None
 
     @field_validator("bbox")
     @classmethod
@@ -34,10 +37,6 @@ class RemoveSpec(BaseModel):
     def _supported(self):
         if self.source == self.output:
             raise ValueError("output phải khác source")
-        if self.quality == "high":
-            raise ValueError("Chế độ high (ProPainter) chưa hỗ trợ trong phiên bản này")
-        if any(r.kind == "moving_watermark" for r in self.regions):
-            raise ValueError("moving_watermark chưa hỗ trợ trong phiên bản này")
         return self
 
 

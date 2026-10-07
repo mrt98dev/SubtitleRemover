@@ -12,6 +12,7 @@ import PreviewBar from './PreviewBar'
 import QueuePanel from './QueuePanel'
 import RegionsPanel from './RegionsPanel'
 import { selectedItem, useRemover } from './store'
+import Timeline from '../../shared/Timeline'
 
 export default function RemoverTool(): React.JSX.Element | null {
   const { t } = useTranslation()
@@ -21,6 +22,7 @@ export default function RemoverTool(): React.JSX.Element | null {
   const s = useRemover()
   const [error, setError] = useState<string | null>(null)
   const [playing, setPlaying] = useState(false)
+  const [brushMode, setBrushMode] = useState<'add' | 'erase' | null>(null)
   const item = selectedItem(s)
   const jobActive = isActive(item?.job ?? null)
 
@@ -101,7 +103,7 @@ export default function RemoverTool(): React.JSX.Element | null {
         {v && item && (
           <>
             <div className="row between">
-              <div className="grow" style={{ overflow: 'hidden' }}>
+              <div className="grow" style={{ overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                 <strong title={v.path}>{item.name}</strong>{' '}
                 <span className="muted small">
                   {t('remover.videoInfo', { w: v.width, h: v.height, fps: v.fps.toFixed(2), duration: formatDuration(v.duration), codec: v.codec })}
@@ -125,24 +127,30 @@ export default function RemoverTool(): React.JSX.Element | null {
               onSelect={s.selectRegion}
               onChange={(id, bbox) => s.updateRegion(id, { bbox, mask: null })}
               onCreate={(bbox) => s.addRegion(item.regions.find((r) => r.id === s.selectedRegionId)?.kind ?? 'subtitle', bbox)}
+              brushMode={brushMode}
             />
             {!pv && (
-              <div className="viewer-controls">
-                <span className="muted small mono">{formatDuration(s.currentTime)}</span>
-                <input
-                  type="range"
-                  aria-label={t('remover.time')}
-                  min={0}
-                  max={Math.max(0, v.duration - step)}
-                  step={step}
-                  value={s.currentTime}
-                  onChange={(e) => {
-                    setPlaying(false)
-                    s.setTime(Number(e.target.value))
-                  }}
-                />
-                <span className="muted small mono">{formatDuration(v.duration)}</span>
+              <div className="row between">
+                <div className="row">
+                  <button className={brushMode === 'add' ? 'primary' : ''} onClick={() => setBrushMode(m => m === 'add' ? null : 'add')}>
+                    🖌 Thêm Mask
+                  </button>
+                  <button className={brushMode === 'erase' ? 'primary' : ''} onClick={() => setBrushMode(m => m === 'erase' ? null : 'erase')}>
+                    🧽 Xoá Mask
+                  </button>
+                </div>
               </div>
+            )}
+            {!pv && (
+              <Timeline 
+                api={api}
+                video={v}
+                time={s.currentTime}
+                regions={item.regions}
+                selectedId={s.selectedRegionId}
+                onPlayTime={(t) => { setPlaying(false); s.setTime(t); }}
+                onChangeRegionTimeRange={(id, range) => s.updateRegion(id, { time_range: range })}
+              />
             )}
             <PreviewBar api={api} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
             <p className="muted small">{t('remover.drawHint')}</p>

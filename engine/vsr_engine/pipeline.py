@@ -98,8 +98,18 @@ def run_removal(
                 if seg.key:
                     regions = [by_id[i] for i in sorted(seg.key)]
                     # Subtitle auto: một mask cho cả chunk = hợp hộp chữ của mọi frame trong chunk.
-                    boxes = {r.id: [b for i in range(seg.start, seg.start + len(frames)) for b in tracks[r.id].boxes_at(i)]
-                             for r in regions if r.id in tracks}
+                    boxes = {}
+                    for r in regions:
+                        if r.id in tracks:
+                            boxes[r.id] = [b for i in range(seg.start, seg.start + len(frames)) for b in tracks[r.id].boxes_at(i)]
+                        elif r.kind == "moving_watermark" and r.track:
+                            # Use track for moving watermark: get bbox for each frame in chunk
+                            r_boxes = []
+                            for i in range(seg.start, seg.start + len(frames)):
+                                t = i / info.fps
+                                closest = min(r.track, key=lambda x: abs(x["t"] - t))
+                                r_boxes.append(closest["bbox"])
+                            boxes[r.id] = r_boxes
                     frames = _inpaint_segment(seg.context, frames, regions, spec.quality, inpainters, info, settings, boxes)
                 for f in frames:
                     writer.write(f)

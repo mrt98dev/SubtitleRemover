@@ -71,7 +71,9 @@ export function buildSpec(item: QueueItem, settings: Pick<AppSettings, 'outputDi
       bbox: r.bbox,
       time_range: r.time_range ?? null,
       detect: r.kind === 'subtitle' ? (r.detect ?? 'fixed') : 'fixed',
-      mask: r.mask ?? null
+      mask: r.mask ?? null,
+      track: r.track ?? null,
+      maskEdits: r.maskEdits ?? null
     }))
   }
 }

@@ -4,6 +4,8 @@ import { useApp } from './appStore'
 import SetupScreen from './setup/SetupScreen'
 import Shell from './shell/Shell'
 
+import { LogViewer } from './tools/remover/LogViewer'
+
 export default function App(): React.JSX.Element {
   const { t } = useTranslation()
   const { settings, runtime, init, setEngine } = useApp()
@@ -17,5 +19,10 @@ export default function App(): React.JSX.Element {
   if (error) return <div className="center-screen"><pre className="error-box">{error}</pre></div>
   if (!settings || !runtime) return <div className="center-screen muted">{t('common.loading')}</div>
   if (!runtime.ready) return <SetupScreen />
-  return <Shell />
+  return (
+    <>
+      <Shell />
+      <LogViewer />
+    </>
+  )
 }

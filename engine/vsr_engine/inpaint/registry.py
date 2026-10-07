@@ -6,14 +6,16 @@ from vsr_engine.errors import ModelMissing
 from vsr_engine.inpaint.base import Inpainter
 
 _BY_QUALITY = {
-    "fast": {"subtitle": "sttn", "static_logo": "opencv"},
-    "balanced": {"subtitle": "sttn", "static_logo": "lama"},
+    "fast": {"subtitle": "sttn", "static_logo": "opencv", "moving_watermark": "opencv"},
+    "balanced": {"subtitle": "sttn", "static_logo": "lama", "moving_watermark": "lama"},
+    "high": {"subtitle": "propainter", "static_logo": "propainter", "moving_watermark": "propainter"},
 }
 
 MODEL_FILES = {
     "sttn": Path("sttn-det") / "sttn.pth",
     "lama": Path("big-lama") / "big-lama.pt",
     "ppocr-det": Path("ppocr-det") / "ppocrv5_mobile_det.onnx",
+    "propainter": Path("propainter") / "propainter.pth",
 }
 
 
@@ -67,4 +69,8 @@ class InpainterPool:
             # Upstream: LAMA (torch.jit) chỉ chạy CUDA/MPS, DirectML dùng CPU.
             dev = self.device.torch_device if self.device.kind in ("cuda", "mps") else "cpu"
             return LamaInpainter(self.model_path(name), dev)
+        if name == "propainter":
+            from vsr_engine.inpaint.propainter import ProPainterInpainter
+            dev = self.device.torch_device if self.device.kind in ("cuda", "mps") else "cpu"
+            return ProPainterInpainter(self.model_path(name), dev)
         raise ValueError(f"Inpainter không xác định: {name}")

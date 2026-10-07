@@ -25,6 +25,8 @@ export interface Region {
   time_range?: [number, number] | null
   detect?: 'auto' | 'fixed' // subtitle: auto = OCR dò chữ trong bbox theo frame
   mask?: string | null // PNG base64 (logo đã "Tinh chỉnh"), engine resize theo bbox
+  track?: any[] | null
+  maskEdits?: any[] | null
 }
 
 export interface RemoveSpec {

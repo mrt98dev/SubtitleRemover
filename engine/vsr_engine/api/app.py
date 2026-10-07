@@ -137,6 +137,22 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
     def remover_refine(req: RefineRequest):
         return run_refine(req, settings)
 
+    class TrackRequest(BaseModel):
+        path: str
+        bbox: tuple[int, int, int, int]
+        t: float
+
+    @app.post("/remover/track-watermark", dependencies=[Depends(auth)])
+    def remover_track(req: TrackRequest):
+        from vsr_engine.detect.watermark import track_watermark
+        from vsr_engine.media.probe import probe
+        info = probe(req.path, settings)
+        
+        def run(_spec, on_progress, cancel):
+            return track_watermark(info, settings, req.t, req.bbox, on_progress, cancel)
+            
+        return jobs().submit(req, kind="track", runner=run).to_dict()
+
     @app.get("/jobs", dependencies=[Depends(auth)])
     def jobs_list():
         return [j.to_dict() for j in jobs().list()]

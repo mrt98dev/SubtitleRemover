@@ -101,6 +101,16 @@ export default function SettingsTool(): React.JSX.Element {
       </div>
 
       <div className="card">
+        <h3>Mô hình nâng cao</h3>
+        <div className="row between">
+          <span>ProPainter (Chất lượng cao)</span>
+          <button onClick={() => void window.api.installRuntime({ pack: null, models: ['propainter'] })}>
+            Tải xuống
+          </button>
+        </div>
+      </div>
+
+      <div className="card">
         <h3>{t('settings.engine')}</h3>
         <div className="kv">
           <span>Status</span>
