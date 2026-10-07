@@ -122,7 +122,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - `hardware.ts`: `choosePack(platform, arch, gpus)` → `mac-arm64-mps` | `win-x64-cuda` (có NVIDIA) | `win-x64-directml` | `win-x64-cpu`; `detectGpus()` (Windows: `nvidia-smi -L`, fallback `wmic path win32_VideoController get name`).
 - `runtime.ts`: `RuntimeManager({ runtimeDir, modelsDir, manifest, devPython })`: `status()` → `{ runtime: "dev"|"installed"|"missing", pack, models: Record<id, boolean> }` (đọc `runtimeDir/<pack>/installed.json` có version); `install(pack, models, onProgress, signal)` → tải pack vào `runtimeDir/downloads`, giải nén vào thư mục tạm rồi rename, ghi `installed.json`; tải model vào `modelsDir/<path>`; `pythonPath()`.
 - Test: chọn pack đúng cho từng tổ hợp; parse manifest lỗi → throw; status missing/installed/dev; install với manifest `file://` trỏ tar.gz tạo trong test → giải nén đúng, status installed, model có mặt; progress tổng tăng dần.
-- [ ] Test → code → pass → commit `feat(app): runtime manifest, pack selection and installer`.
+- [x] Test → code → pass → commit `feat(app): runtime manifest, pack selection and installer`.
 
 ### Task 7: Sidecar manager
 
