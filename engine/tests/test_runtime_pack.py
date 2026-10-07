@@ -38,3 +38,18 @@ def test_manifest_entry(tmp_path):
     e = brp.manifest_entry(f, "mac-arm64-mps", "0.1.0", "https://x/y")
     assert e == {"version": "0.1.0", "size": 5, "sha256": hashlib.sha256(b"hello").hexdigest(),
                  "urls": ["https://x/y/p.tar.gz"]}
+
+
+def test_split_and_parts_entry(tmp_path):
+    data = bytes(range(256)) * 40  # 10240 byte
+    f = tmp_path / "pack.tar.gz"
+    f.write_bytes(data)
+    assert brp.split_file(f, 1 << 20) == [f]
+    parts = brp.split_file(f, 4000)
+    assert [p.name for p in parts] == ["pack.tar.gz.001", "pack.tar.gz.002", "pack.tar.gz.003"]
+    assert not f.exists()
+    e = brp.manifest_entry(f, "win-x64-cuda", "0.1.0", "https://r/", parts)
+    assert e["size"] == len(data) and e["sha256"] == hashlib.sha256(data).hexdigest()
+    assert e["urls"] == [] and [p["urls"][0] for p in e["parts"]] == [
+        "https://r/pack.tar.gz.001", "https://r/pack.tar.gz.002", "https://r/pack.tar.gz.003"]
+    assert [p["size"] for p in e["parts"]] == [4000, 4000, 2240]

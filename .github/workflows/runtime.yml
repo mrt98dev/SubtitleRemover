@@ -1,0 +1,67 @@
+# Build "runtime pack" (python-build-standalone + torch theo accelerator) và runtime-manifest.json.
+# Chạy tay (workflow_dispatch) hoặc khi push tag runtime-v*; tag thì đính kèm vào GitHub Release.
+name: runtime
+on:
+  workflow_dispatch:
+  push:
+    tags: ["runtime-v*"]
+jobs:
+  pack:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            pack: mac-arm64-mps
+          - os: windows-latest
+            pack: win-x64-cuda
+          - os: windows-latest
+            pack: win-x64-directml
+          - os: windows-latest
+            pack: win-x64-cpu
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build pack
+        shell: bash
+        run: |
+          VERSION=$(uv run python -c "import tomllib;print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          BASE="https://github.com/${{ github.repository }}/releases/download/runtime-v${VERSION}"
+          uv run python scripts/build_runtime_pack.py --pack ${{ matrix.pack }} --out dist/runtime --base-url "$BASE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-${{ matrix.pack }}
+          path: engine/dist/runtime/*
+  manifest:
+    needs: pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: packs
+          pattern: pack-*
+          merge-multiple: true
+      - name: Merge manifest
+        run: |
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("app/resources/runtime-manifest.json", "utf8"));
+            for (const f of fs.readdirSync("packs").filter((f) => f.endsWith(".json"))) Object.assign(m.packs, JSON.parse(fs.readFileSync("packs/" + f, "utf8")));
+            fs.writeFileSync("packs/runtime-manifest.json", JSON.stringify(m, null, 2));
+            console.log(Object.keys(m.packs));
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-manifest
+          path: packs/runtime-manifest.json
+      - if: startsWith(github.ref, 'refs/tags/runtime-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            packs/*.tar.gz*
+            packs/runtime-manifest.json

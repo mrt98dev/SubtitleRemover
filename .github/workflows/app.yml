@@ -1,0 +1,50 @@
+name: app
+on:
+  push:
+    paths: ["app/**", "engine/vsr_engine/**", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["app/**", "engine/vsr_engine/**", ".github/workflows/app.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            dist: dist:mac
+            ffmpeg: darwin-arm64
+          - os: windows-latest
+            dist: dist:win
+            ffmpeg: win32-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: node scripts/fetch-ffmpeg.mjs ${{ matrix.ffmpeg }}
+      # Không ký code (chưa có chứng chỉ); CSC_IDENTITY_AUTO_DISCOVERY tắt tìm cert trong keychain.
+      - run: pnpm ${{ matrix.dist }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            app/dist/*.dmg
+            app/dist/*.exe
+            app/dist/latest*.yml
+          if-no-files-found: error

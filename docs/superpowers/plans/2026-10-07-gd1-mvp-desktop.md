@@ -204,7 +204,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 
 - `app.yml`: ma trận `macos-14`, `windows-latest`: setup pnpm/node 22 → `pnpm install --frozen-lockfile` → typecheck, lint, test, build → `node scripts/fetch-ffmpeg.mjs` → `electron-builder --mac dmg` / `--win nsis` (không ký) → upload artifact.
 - `runtime.yml` (`workflow_dispatch` + tag `runtime-v*`): ma trận pack (`mac-arm64-mps` trên macos-14; 3 pack Windows trên windows-latest) → `build_runtime_pack.py` → upload artifact; job cuối gộp các entry thành `runtime-manifest.json` và đính kèm release.
-- [ ] commit `ci: app build and runtime pack workflows`.
+- [x] commit `ci: app build and runtime pack workflows`.
 
 ### Task 16: Ghi chú build GĐ1
 

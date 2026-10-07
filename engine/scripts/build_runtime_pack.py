@@ -66,12 +66,46 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def manifest_entry(archive: Path, pack: str, version: str, base_url: str) -> dict:
+# GitHub Releases giới hạn 2GB mỗi file; pack CUDA lớn hơn nên được chia phần (app tải từng phần rồi ghép).
+SPLIT_SIZE = 1900 * 1024 * 1024
+
+
+def split_file(path: Path, part_size: int) -> list[Path]:
+    """Chia `path` thành `<name>.001`, `.002`… (xoá file gốc). Không chia nếu nhỏ hơn part_size."""
+    if path.stat().st_size <= part_size:
+        return [path]
+    parts = []
+    with path.open("rb") as f:
+        i = 1
+        while chunk := f.read(part_size):
+            part = path.with_name(f"{path.name}.{i:03d}")
+            part.write_bytes(chunk)
+            parts.append(part)
+            i += 1
+    path.unlink()
+    return parts
+
+
+def manifest_entry(archive: Path, pack: str, version: str, base_url: str, parts: list[Path] | None = None) -> dict:
+    base = base_url.rstrip("/")
+    if parts and parts != [archive]:
+        h = hashlib.sha256()
+        for p in parts:
+            with p.open("rb") as f:
+                for chunk in iter(lambda: f.read(1 << 20), b""):
+                    h.update(chunk)
+        return {
+            "version": version,
+            "size": sum(p.stat().st_size for p in parts),
+            "sha256": h.hexdigest(),
+            "urls": [],
+            "parts": [{"urls": [f"{base}/{p.name}"], "size": p.stat().st_size} for p in parts],
+        }
     return {
         "version": version,
         "size": archive.stat().st_size,
         "sha256": sha256_file(archive),
-        "urls": [f"{base_url.rstrip('/')}/{archive.name}"],
+        "urls": [f"{base}/{archive.name}"],
     }
 
 
@@ -98,7 +132,7 @@ def _prune(root: Path) -> None:
             shutil.rmtree(p, ignore_errors=True)
 
 
-def build(pack: str, out: Path, version: str, base_url: str) -> dict:
+def build(pack: str, out: Path, version: str, base_url: str, split_size: int = SPLIT_SIZE) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         stage = Path(tmp)
@@ -119,7 +153,11 @@ def build(pack: str, out: Path, version: str, base_url: str) -> dict:
         archive = out / f"{pack}-{version}.tar.gz"
         with tarfile.open(archive, "w:gz", compresslevel=6) as tar:
             tar.add(stage / "python", arcname="python")
-    entry = manifest_entry(archive, pack, version, base_url)
+    # Tính entry trước khi chia (sha256 của cả file = sha256 các phần nối lại).
+    size, digest = archive.stat().st_size, sha256_file(archive)
+    parts = split_file(archive, split_size)
+    entry = manifest_entry(archive, pack, version, base_url, parts) if len(parts) > 1 else {
+        "version": version, "size": size, "sha256": digest, "urls": [f"{base_url.rstrip('/')}/{archive.name}"]}
     (out / f"{pack}.json").write_text(json.dumps({pack: entry}, indent=2))
     return entry
 
