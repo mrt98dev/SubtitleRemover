@@ -8,7 +8,7 @@ from vsr_engine.errors import EngineError
 
 
 def test_version():
-    assert vsr_engine.__version__ == "0.1.0"
+    assert vsr_engine.__version__ == "0.2.0"
 
 
 def test_find_tool_prefers_env(monkeypatch, tmp_path):
