@@ -72,3 +72,26 @@ def test_invalid_spec_422(client, sample_video, tmp_path):
 
 def test_cancel_unknown_404(client):
     assert client.post("/jobs/nope/cancel", headers=H).status_code == 404
+
+
+def test_cors_preflight_without_token(client):
+    r = client.options("/system/health", headers={
+        "Origin": "http://localhost:5173",
+        "Access-Control-Request-Method": "GET",
+        "Access-Control-Request-Headers": "authorization",
+    })
+    assert r.status_code == 200
+    assert r.headers["access-control-allow-origin"] in ("*", "http://localhost:5173")
+
+
+def test_info_has_hardware(client):
+    hw = client.get("/system/info", headers=H).json()["hardware"]
+    assert hw["total_ram"] > 0 and hw["platform"]
+
+
+def test_spec_encoder_field(client, sample_video, tmp_path):
+    base = {"source": str(sample_video), "output": str(tmp_path / "o.mp4"), "quality": "fast",
+            "regions": [{"id": "l", "kind": "static_logo", "bbox": list(LOGO_BBOX)}]}
+    assert client.post("/remover/jobs", json={**base, "encoder": "bogus"}, headers=H).status_code == 422
+    r = client.post("/remover/jobs", json={**base, "encoder": "libx264"}, headers=H)
+    assert r.status_code == 201 and r.json()["spec"]["encoder"] == "libx264"

@@ -3,6 +3,7 @@ import secrets
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel
 
@@ -16,6 +17,7 @@ from vsr_engine.media.probe import probe
 from vsr_engine.media.reader import read_frame_jpeg
 from vsr_engine.pipeline import run_removal
 from vsr_engine.project import RemoveSpec
+from vsr_engine.system import hardware_info
 
 
 class PathBody(BaseModel):
@@ -45,6 +47,8 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
         state["jobs"].shutdown()
 
     app = FastAPI(title="vsr-engine", version=__version__, lifespan=lifespan)
+    # Renderer Electron (origin file:// hoặc dev server) gọi thẳng engine; token vẫn bắt buộc ở mọi route.
+    app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
     def auth(request: Request) -> None:
         if not secrets.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
@@ -69,6 +73,7 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
             "ffmpeg": settings.ffmpeg,
             "models_dir": str(settings.models_dir),
             "models": {n: (settings.models_dir / p).exists() for n, p in MODEL_FILES.items()},
+            "hardware": hardware_info(),
         }
 
     @app.post("/media/probe", dependencies=[Depends(auth)])

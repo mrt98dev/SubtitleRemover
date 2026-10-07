@@ -64,15 +64,15 @@ app/
 
 **Files:** Modify `engine/vsr_engine/api/app.py`, `project.py`, `pipeline.py`, `__main__.py`, `pyproject.toml` (thêm `psutil`); Create `engine/vsr_engine/system.py`, `engine/vsr_engine/watchdog.py`, `engine/tests/test_system.py`, `engine/tests/test_watchdog.py`; Modify `engine/tests/test_api.py`.
 
-- [ ] **Step 1: Test**
+- [x] **Step 1: Test**
   - `test_api.py`: preflight `OPTIONS /system/health` với `Origin: http://localhost:5173` trả 200 + `access-control-allow-origin`, không cần token; `/system/info` có `hardware.total_ram`, `hardware.platform`; spec có `"encoder": "libx264"` được chấp nhận, giá trị lạ → 422.
   - `test_system.py`: `hardware_info()` trả `platform`, `machine`, `total_ram > 0`, `cpu_count >= 1`.
   - `test_watchdog.py`: `parent_alive(pid)` đúng cho pid hiện tại, sai cho pid không tồn tại; `start_watchdog(pid, on_dead, interval)` gọi `on_dead` khi tiến trình con (spawn `sleep`) bị kill.
-- [ ] **Step 2: Code**
+- [x] **Step 2: Code**
   - `RemoveSpec.encoder: Literal["auto","libx264","h264_videotoolbox","h264_nvenc"] = "auto"`; `run_removal` dùng `dataclasses.replace(settings, encoder=spec.encoder)` khi khác `auto`.
   - `CORSMiddleware(allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])`.
   - `system.hardware_info()` (psutil); `watchdog.py` (psutil.pid_exists, thread daemon); `serve` đọc `VSR_PARENT_PID` → `os._exit(0)` khi cha chết.
-- [ ] **Step 3:** `uv run pytest -q -m "not models"` pass → commit `feat(engine): CORS, per-job encoder, hardware info, parent watchdog`.
+- [x] **Step 3:** `uv run pytest -q -m "not models"` pass → commit `feat(engine): CORS, per-job encoder, hardware info, parent watchdog`.
 
 ### Task 2: Engine — script build runtime pack
 

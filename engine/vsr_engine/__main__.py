@@ -51,6 +51,12 @@ def _cmd_serve(args) -> int:
     sock.listen(128)  # listen trước khi báo ready: client kết nối ngay sẽ chờ trong backlog thay vì bị từ chối
     print(json.dumps({"event": "ready", "port": sock.getsockname()[1]}), flush=True)
 
+    parent = os.environ.get("VSR_PARENT_PID")
+    if parent and parent.isdigit():
+        from vsr_engine.watchdog import start_watchdog
+
+        start_watchdog(int(parent), lambda: os._exit(0))
+
     server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
     server.run(sockets=[sock])
     return 0

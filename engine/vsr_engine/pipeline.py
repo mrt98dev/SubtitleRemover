@@ -1,3 +1,4 @@
+import dataclasses
 import threading
 from collections.abc import Callable
 
@@ -21,6 +22,8 @@ def run_removal(
     on_progress: ProgressFn | None = None,
     cancel: threading.Event | None = None,
 ) -> None:
+    if spec.encoder != "auto":
+        settings = dataclasses.replace(settings, encoder=spec.encoder)
     info = probe(spec.source, settings)
     by_id = {r.id: r for r in spec.regions}
     names = {inpainter_name(spec.quality, r.kind) for r in spec.regions}
