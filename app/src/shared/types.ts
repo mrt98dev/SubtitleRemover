@@ -23,6 +23,8 @@ export interface Region {
   kind: RegionKind
   bbox: Bbox
   time_range?: [number, number] | null
+  detect?: 'auto' | 'fixed' // subtitle: auto = OCR dò chữ trong bbox theo frame
+  mask?: string | null // PNG base64 (logo đã "Tinh chỉnh"), engine resize theo bbox
 }
 
 export interface RemoveSpec {
@@ -35,8 +37,11 @@ export interface RemoveSpec {
 
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'cancelled'
 
-export interface Job {
+export type JobKind = 'remove' | 'proxy' | 'preview' | 'detect' | 'track'
+
+export interface Job<R = unknown> {
   id: string
+  kind: JobKind
   status: JobStatus
   progress: number
   fps: number | null
@@ -44,6 +49,28 @@ export interface Job {
   error: string | null
   created_at: number
   spec: RemoveSpec
+  result: R | null
+}
+
+export interface ProxyResult {
+  path: string
+}
+
+export interface PreviewResult {
+  before: string
+  after: string
+  start: number
+  end: number
+}
+
+export interface DetectResult {
+  samples: { t: number; boxes: Bbox[] }[]
+  suggested: Bbox | null
+}
+
+export interface RefineResult {
+  mask: string | null
+  coverage: number
 }
 
 export interface JobEvent {

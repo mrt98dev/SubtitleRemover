@@ -11,6 +11,7 @@ export interface AppPaths {
   modelsDir: string
   devPython: string | null
   logsDir: string
+  cacheDir: string
   settingsFile: string
 }
 
@@ -30,6 +31,7 @@ export function appPaths(): AppPaths {
     modelsDir: process.env.SR_MODELS_DIR ?? (packaged ? join(userData, 'models') : join(homedir(), '.subtitle-remover', 'models')),
     devPython: packaged ? null : join(engineDev, '.venv', win ? 'Scripts' : 'bin', win ? 'python.exe' : 'python'),
     logsDir: join(userData, 'logs'),
+    cacheDir: join(userData, 'cache'),
     settingsFile: join(userData, 'settings.json')
   }
 }

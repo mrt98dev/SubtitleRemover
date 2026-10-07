@@ -113,7 +113,11 @@ export class Controller {
     if (!st.ready || !python) return
     await this.sidecar?.stop()
     const s: AppSettings = this.settings.get()
-    const env: NodeJS.ProcessEnv = { VSR_MODELS_DIR: this.paths.modelsDir, PYTHONPATH: this.paths.enginePath }
+    const env: NodeJS.ProcessEnv = {
+      VSR_MODELS_DIR: this.paths.modelsDir,
+      VSR_CACHE_DIR: this.paths.cacheDir,
+      PYTHONPATH: this.paths.enginePath
+    }
     const ffmpeg = findTool('ffmpeg', this.paths.bundledBin)
     const ffprobe = findTool('ffprobe', this.paths.bundledBin)
     if (ffmpeg) env.VSR_FFMPEG = ffmpeg

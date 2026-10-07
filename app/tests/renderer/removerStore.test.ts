@@ -8,7 +8,7 @@ const video: VideoInfo = {
   codec: 'h264', bit_rate: null, has_audio: true, audio_codec: 'aac'
 }
 const job = (id: string, status: Job['status'], progress = 0): Job => ({
-  id, status, progress, fps: null, eta_seconds: null, error: null, created_at: 0,
+  id, kind: 'remove', result: null, status, progress, fps: null, eta_seconds: null, error: null, created_at: 0,
   spec: { source: '', output: '', quality: 'fast', encoder: 'auto', regions: [] }
 })
 

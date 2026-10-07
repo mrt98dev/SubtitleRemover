@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "runtimeVersion": "0.1.0",
+  "runtimeVersion": "0.2.0",
   "packs": {},
   "models": {
     "sttn": {
@@ -10,7 +10,9 @@
           "path": "sttn-det/sttn.pth",
           "size": 66252587,
           "sha256": "25b0c2c30042d82efd1893bd42ec726764262d94115393a1718f8d65d2a7817b",
-          "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/sttn-det/sttn.pth"]
+          "urls": [
+            "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/sttn-det/sttn.pth"
+          ]
         }
       ]
     },
@@ -23,11 +25,49 @@
           "sha256": "7ba7aa7ac37a4d41fdbbeba3a2af7ead18058552997e3a3cd1a3b2210c9e6b4c",
           "urls": [],
           "parts": [
-            { "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_1.pt"], "size": 50000000 },
-            { "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_2.pt"], "size": 50000000 },
-            { "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_3.pt"], "size": 50000000 },
-            { "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_4.pt"], "size": 50000000 },
-            { "urls": ["https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_5.pt"], "size": 5803670 }
+            {
+              "urls": [
+                "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_1.pt"
+              ],
+              "size": 50000000
+            },
+            {
+              "urls": [
+                "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_2.pt"
+              ],
+              "size": 50000000
+            },
+            {
+              "urls": [
+                "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_3.pt"
+              ],
+              "size": 50000000
+            },
+            {
+              "urls": [
+                "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_4.pt"
+              ],
+              "size": 50000000
+            },
+            {
+              "urls": [
+                "https://raw.githubusercontent.com/YaoFANGUK/video-subtitle-remover/e109b9ddc1d0e8f153199dfa05c1d767546906d8/backend/models/big-lama/big-lama_5.pt"
+              ],
+              "size": 5803670
+            }
+          ]
+        }
+      ]
+    },
+    "ppocr-det": {
+      "required": true,
+      "files": [
+        {
+          "path": "ppocr-det/ppocrv5_mobile_det.onnx",
+          "size": 4826518,
+          "sha256": "1eb7b4f7ab657ebd1c66d5f79bca7497f29768a2e3c15e52daecbba1a8e4a039",
+          "urls": [
+            "https://huggingface.co/ilaylow/PP_OCRv5_mobile_onnx/resolve/f97b337b3ac256f9dffcac5fc53955082d919d58/ppocrv5_det.onnx"
           ]
         }
       ]

@@ -54,3 +54,20 @@ describe('apiClient', () => {
     expect(got).toEqual(['a', 'b'])
   })
 })
+
+describe('apiClient GĐ2', () => {
+  it('builds media file url with token in query', () => {
+    const api = createApiClient(conn, fetch)
+    expect(api.fileUrl('/c/p.mp4')).toBe('http://127.0.0.1:1234/media/file?path=%2Fc%2Fp.mp4&token=tok')
+  })
+  it('posts preview and detect bodies', async () => {
+    const f = vi.fn(async () => json(201, { id: 'j' }))
+    const api = createApiClient(conn, f as unknown as typeof fetch)
+    const spec = { source: '/a', output: '/b', quality: 'fast' as const, encoder: 'auto' as const, regions: [] }
+    await api.preview(spec, 3)
+    await api.detectSubtitles('/a')
+    const bodies = f.mock.calls.map((c) => JSON.parse((c as unknown as [string, RequestInit])[1].body as string))
+    expect(bodies[0]).toEqual({ spec, t: 3, duration: 5 })
+    expect(bodies[1]).toEqual({ path: '/a', bbox: null, time_range: null })
+  })
+})

@@ -1,7 +1,7 @@
 {
   "name": "subtitle-remover",
   "productName": "SubtitleRemover",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Xoá subtitle cứng, logo và watermark khỏi video",
   "license": "Apache-2.0",
   "author": "SubtitleRemover contributors",

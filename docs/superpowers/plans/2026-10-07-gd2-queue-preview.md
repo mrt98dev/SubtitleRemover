@@ -117,7 +117,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 ### Task 8: App — kiểu, apiClient, manifest, version
 
 **Files:** `app/src/shared/types.ts` (Region.detect/mask, Job.kind/result, PreviewResult, DetectResult), `shared/apiClient.ts` (`proxy`, `fileUrl`, `preview`, `detectSubtitles`, `refineLogo`), `resources/runtime-manifest.json` (+`ppocr-det`), `config.ts` (`RUNTIME_VERSION 0.2.0`), version 0.2.0 ở `package.json` + `engine/pyproject.toml` + `vsr_engine/__init__.py`; tests apiClient.
-- [ ] → commit `feat(app): api client for proxy, preview, OCR and logo refine`.
+- [x] → commit `feat(app): api client for proxy, preview, OCR and logo refine`.
 
 ### Task 9: Hàng đợi batch + áp dụng Region cho cả hàng đợi
 

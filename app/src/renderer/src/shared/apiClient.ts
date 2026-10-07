@@ -1,4 +1,6 @@
-import type { EngineSystemInfo, Job, JobEvent, RemoveSpec, VideoInfo } from '@shared/types'
+import type {
+  Bbox, DetectResult, EngineSystemInfo, Job, JobEvent, PreviewResult, ProxyResult, RefineResult, RemoveSpec, VideoInfo
+} from '@shared/types'
 
 export class ApiError extends Error {
   constructor(
@@ -75,6 +77,15 @@ export function createApiClient(conn: EngineConn, fetchImpl: typeof fetch = fetc
     frameUrl: (path: string, t: number, signal?: AbortSignal) =>
       blobUrl(`/media/frame?${new URLSearchParams({ path, t: t.toFixed(3) })}`, signal),
     submitRemove: (spec: RemoveSpec) => request<Job>('POST', '/remover/jobs', spec),
+    /** Proxy H.264 nhẹ để tua: có sẵn → result, chưa có → job `proxy`. */
+    proxy: (path: string) => request<{ job: Job<ProxyResult> | null; result: ProxyResult | null }>('POST', '/media/proxy', { path }),
+    /** URL cho <video> phát file trong cache engine (token qua query vì thẻ media không gửi header). */
+    fileUrl: (path: string) => `${base}/media/file?${new URLSearchParams({ path, token: conn.token })}`,
+    preview: (spec: RemoveSpec, t: number, duration = 5) => request<Job<PreviewResult>>('POST', '/remover/preview', { spec, t, duration }),
+    detectSubtitles: (path: string, bbox?: Bbox | null, time_range?: [number, number] | null) =>
+      request<Job<DetectResult>>('POST', '/remover/detect-subtitles', { path, bbox: bbox ?? null, time_range: time_range ?? null }),
+    refineLogo: (path: string, bbox: Bbox, time_range?: [number, number] | null) =>
+      request<RefineResult>('POST', '/remover/refine-logo', { path, bbox, time_range: time_range ?? null }),
     listJobs: () => request<Job[]>('GET', '/jobs'),
     getJob: (id: string) => request<Job>('GET', `/jobs/${encodeURIComponent(id)}`),
     cancelJob: (id: string) => request<{ cancelled: boolean }>('POST', `/jobs/${encodeURIComponent(id)}/cancel`),
