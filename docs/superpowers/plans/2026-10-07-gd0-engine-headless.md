@@ -1036,7 +1036,7 @@ def select_device(pref: str = "auto") -> DeviceInfo:
 
 **Files:** Create `engine/vsr_engine/inpaint/__init__.py` (rỗng), `inpaint/base.py`, `inpaint/opencv.py`, `inpaint/registry.py`, `engine/tests/test_inpaint.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_inpaint.py`:
 ```python
@@ -1086,7 +1086,7 @@ def test_pool_caches_and_reports_missing(settings):
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 `engine/vsr_engine/inpaint/base.py`:
 ```python
@@ -1188,8 +1188,8 @@ class InpainterPool:
         raise ValueError(f"Inpainter không xác định: {name}")
 ```
 
-- [ ] **Step 3: Chạy test** → `4 passed`.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): inpainter protocol, OpenCV inpainter and registry"`
+- [x] **Step 3: Chạy test** → `4 passed`.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): inpainter protocol, OpenCV inpainter and registry"`
 
 ---
 
