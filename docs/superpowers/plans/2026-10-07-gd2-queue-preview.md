@@ -95,7 +95,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 - Detector được inject (`run_removal(..., detector=None)`) để test bằng detector giả.
 - `_check_disk(spec, info)`; bắt `torch.OutOfMemoryError` / RuntimeError chứa "out of memory" → `OutOfMemory` với gợi ý.
 - Test: detector giả báo chữ chỉ ở nửa sau video → nửa đầu output giống hệt input (copy), nửa sau khác trong vùng; region có `mask` chỉ thay đổi pixel trong mask; DiskFull khi `disk_usage` giả trả ít.
-- [ ] → commit `feat(engine): OCR-driven subtitle masks in pipeline, OOM and disk checks`.
+- [x] → commit `feat(engine): OCR-driven subtitle masks in pipeline, OOM and disk checks`.
 
 ### Task 6: Tinh chỉnh logo
 

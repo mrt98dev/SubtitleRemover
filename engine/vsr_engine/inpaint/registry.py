@@ -35,6 +35,16 @@ class InpainterPool:
     def missing_models(self, names: set[str]) -> list[str]:
         return sorted(n for n in names if n in MODEL_FILES and not self.model_path(n).exists())
 
+    def text_detector(self):
+        """Detector OCR (PP-OCRv5 det ONNX), cache như inpainter."""
+        if "ppocr-det" not in self._cache:
+            if self.missing_models({"ppocr-det"}):
+                raise ModelMissing(f"Thiếu model OCR tại {self.model_path('ppocr-det')}")
+            from vsr_engine.detect.ocr import TextDetector
+
+            self._cache["ppocr-det"] = TextDetector(self.model_path("ppocr-det"))
+        return self._cache["ppocr-det"]
+
     def get(self, name: str) -> Inpainter:
         if name not in self._cache:
             self._cache[name] = self._create(name)

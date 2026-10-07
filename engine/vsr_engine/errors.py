@@ -16,3 +16,11 @@ class ModelMissing(EngineError):
 
 class Cancelled(EngineError):
     pass
+
+
+class OutOfMemory(EngineError):
+    pass
+
+
+class DiskFull(EngineError):
+    pass
