@@ -157,4 +157,4 @@ app/resources/runtime-manifest.json   # + ppocr-det
 
 - engine pytest, app typecheck/lint/test/build, `dist:mac:dir` + smoke, build lại pack `mac-arm64-mps` 0.2.0 (onnxruntime) và kiểm tra nhanh bản đóng gói qua manifest local.
 - Ghi `docs/superpowers/notes/2026-10-gd2-build.md`.
-- [ ] → commit `docs: GD2 build notes`.
+- [x] → commit `docs: GD2 build notes`.
