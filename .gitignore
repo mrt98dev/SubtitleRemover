@@ -6,7 +6,7 @@ engine/models/
 engine/.vendor-src/
 *.part.*
 dist/
-build/
+engine/build/
 node_modules/
 .DS_Store
 app/out/

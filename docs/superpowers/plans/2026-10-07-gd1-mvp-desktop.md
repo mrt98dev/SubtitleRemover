@@ -196,7 +196,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - electron-builder: `appId: io.github.subtitleremover.app`, `productName: SubtitleRemover`, `files: out/**`, `extraResources`: `../engine/vsr_engine` → `engine/vsr_engine` (lọc `__pycache__`), `resources/runtime-manifest.json`, `resources/bin/${os}-${arch}` → `bin`; mac `target: [{target: dmg, arch: arm64}, {target: dir, arch: arm64}]`, `identity: null`, `notarize: false`, `hardenedRuntime: true`; win `nsis` x64 (`oneClick: false`, `allowToChangeInstallationDirectory: true`); `publish: github` (placeholder owner).
 - `smoke-launch.mjs`: chạy binary đóng gói với `SR_SMOKE=1` (main tự thoát mã 0 sau khi cửa sổ `did-finish-load`, mã 1 nếu renderer crash / lỗi) — timeout 30s.
 - `make-local-manifest.mjs`: sinh manifest `file://` từ `engine/dist/runtime/*.json` để user test màn setup với pack build local.
-- [ ] `pnpm build && pnpm dist:mac:dir` → `node scripts/smoke-launch.mjs` pass → commit `build(app): electron-builder config, ffmpeg fetch, smoke launch`.
+- [x] `pnpm build && pnpm dist:mac:dir` → `node scripts/smoke-launch.mjs` pass → commit `build(app): electron-builder config, ffmpeg fetch, smoke launch`.
 
 ### Task 15: CI
 

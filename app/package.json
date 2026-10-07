@@ -15,10 +15,11 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "lint": "eslint .",
     "test": "vitest run",
-    "dist:mac": "electron-vite build && electron-builder --mac --arm64",
-    "dist:mac:dir": "electron-vite build && electron-builder --mac --arm64 --dir",
-    "dist:win": "electron-vite build && electron-builder --win --x64",
-    "smoke": "node scripts/smoke-launch.mjs"
+    "dist:mac": "electron-vite build && node scripts/ensure-bin.mjs && electron-builder --mac --arm64",
+    "dist:mac:dir": "electron-vite build && node scripts/ensure-bin.mjs && electron-builder --mac --arm64 --dir",
+    "dist:win": "electron-vite build && node scripts/ensure-bin.mjs && electron-builder --win --x64",
+    "smoke": "node scripts/smoke-launch.mjs",
+    "fetch-ffmpeg": "node scripts/fetch-ffmpeg.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.3",

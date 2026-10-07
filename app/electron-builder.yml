@@ -1,0 +1,55 @@
+# Bộ cài: Electron + mã nguồn vsr_engine + ffmpeg. Runtime Python/torch và model tải lần đầu (xem runtime-manifest).
+appId: io.github.subtitleremover.app
+productName: SubtitleRemover
+copyright: Copyright © 2026 SubtitleRemover contributors
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: ../engine/vsr_engine
+    to: engine/vsr_engine
+    filter: ['**/*', '!**/__pycache__/**', '!**/*.pyc']
+  - from: resources/runtime-manifest.json
+    to: runtime-manifest.json
+  - from: ../LICENSE
+    to: LICENSE
+  - from: ../NOTICE
+    to: NOTICE
+mac:
+  category: public.app-category.video
+  target:
+    - target: dmg
+      arch: arm64
+  # Chưa có chứng chỉ Apple Developer: không ký, không notarize.
+  # Khi có: bỏ `identity: null`, đặt CSC_LINK/CSC_KEY_PASSWORD, APPLE_ID/APPLE_APP_SPECIFIC_PASSWORD/APPLE_TEAM_ID và `notarize: true`.
+  identity: null
+  notarize: false
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extraResources:
+    - from: resources/bin/darwin-arm64
+      to: bin
+dmg:
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+win:
+  target:
+    - target: nsis
+      arch: x64
+  # Ký code Windows (SignPath) chưa cấu hình: người dùng sẽ thấy cảnh báo SmartScreen.
+  extraResources:
+    - from: resources/bin/win32-x64
+      to: bin
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: ${productName}-${version}-win-${arch}-setup.${ext}
+publish:
+  provider: github
+  owner: subtitle-remover
+  repo: SubtitleRemover
+  releaseType: release
