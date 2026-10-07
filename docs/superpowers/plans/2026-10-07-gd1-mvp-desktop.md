@@ -112,7 +112,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 
 - `downloadFile(entry: FileEntry, dest, { onProgress, signal })`: với mỗi url (mirror) theo thứ tự: GET với `Range: bytes=<size .part>-` nếu `.part` tồn tại; server trả 200 → ghi lại từ đầu; 206 → append. Xong thì kiểm SHA256 (nếu sai → xoá `.part`, thử url kế tiếp). `entry.parts` → tải từng phần vào `<dest>.partN` rồi ghép, kiểm SHA256 tổng. Hỗ trợ `file://` (copy). Trả lỗi `DownloadError` gộp lỗi mọi mirror.
 - Test với `http.createServer` local: tải đủ + sha đúng; resume (server cắt kết nối giữa chừng lần 1, lần 2 nhận Range → 206); mirror 1 trả 404 → dùng mirror 2; sha sai → lỗi và không để lại file đích; parts ghép đúng; abort qua `AbortController`.
-- [ ] Test → code → pass → commit `feat(app): resumable downloader with sha256 and mirrors`.
+- [x] Test → code → pass → commit `feat(app): resumable downloader with sha256 and mirrors`.
 
 ### Task 6: Manifest, chọn pack theo phần cứng, runtime manager
 
