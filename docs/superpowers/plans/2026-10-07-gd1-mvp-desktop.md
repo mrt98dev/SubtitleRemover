@@ -104,7 +104,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - `AppSettings = { outputDir: string | null; nameTemplate: string; encoder: Encoder; device: "auto"|"gpu"|"cpu"; language: "vi"|"en"|"zh"; runtimePack: PackId | null }`, `DEFAULT_SETTINGS` (`nameTemplate: "{name}_clean.{ext}"`).
 - `outputPath(source, settings, sep)` → thay `{name}`, `{ext}`; outputDir null → cùng thư mục nguồn; nếu trùng source → thêm `_1`.
 - `SettingsStore(file)`: `load()` merge default + bỏ field lạ, file hỏng → default; `update(patch)` ghi atomically (tmp + rename).
-- [ ] Test → code → pass → commit `feat(app): settings store and output name template`.
+- [x] Test → code → pass → commit `feat(app): settings store and output name template`.
 
 ### Task 5: Downloader (resume, SHA256, mirror, parts)
 
