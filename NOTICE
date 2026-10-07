@@ -1,0 +1,10 @@
+SubtitleRemover
+Copyright 2026 SubtitleRemover contributors
+
+This product includes software from video-subtitle-remover
+(https://github.com/YaoFANGUK/video-subtitle-remover), licensed under the
+Apache License, Version 2.0. Vendored files live in
+engine/vsr_engine/inpaint/_vendor/ and are marked with their origin.
+
+LaMa (https://github.com/advimman/lama) — Apache License 2.0.
+STTN (https://github.com/researchmm/STTN) — see upstream license.

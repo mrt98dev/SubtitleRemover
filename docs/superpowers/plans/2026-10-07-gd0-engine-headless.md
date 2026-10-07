@@ -83,7 +83,7 @@ Quy ước: interface inpainter giữ như VSR — `__call__(frames: list[np.nda
 
 **Files:** Create `.gitignore`, `NOTICE`, `engine/pyproject.toml`, `engine/.python-version`, `engine/vsr_engine/__init__.py`, `engine/tests/conftest.py`, `engine/tests/test_config.py` (placeholder smoke).
 
-- [ ] **Step 1: Tạo file**
+- [x] **Step 1: Tạo file**
 
 `.gitignore`:
 ```gitignore
@@ -162,12 +162,12 @@ __version__ = "0.1.0"
 import pytest
 ```
 
-- [ ] **Step 2: Cài môi trường**
+- [x] **Step 2: Cài môi trường**
 
 Run: `cd engine && uv sync`
 Expected: tạo `.venv` Python 3.12, cài torch (macOS arm64 có MPS; Windows là bản CPU từ PyPI).
 
-- [ ] **Step 3: Smoke test**
+- [x] **Step 3: Smoke test**
 
 `engine/tests/test_config.py`:
 ```python
@@ -179,7 +179,7 @@ def test_version():
 ```
 Run: `cd engine && uv run pytest -q` → `1 passed`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 ```bash
 git add .gitignore NOTICE engine && git commit -m "chore(engine): scaffold vsr_engine package"
 ```

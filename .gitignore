@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+engine/models/
+engine/.vendor-src/
+*.part.*
+dist/
+build/
+node_modules/
+.DS_Store
