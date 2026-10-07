@@ -12,6 +12,8 @@ class Region(BaseModel):
     kind: RegionKind
     bbox: tuple[int, int, int, int]               # x, y, w, h theo độ phân giải gốc
     time_range: tuple[float, float] | None = None  # [start, end) giây; None = cả video
+    detect: Literal["auto", "fixed"] = "fixed"      # subtitle: auto = OCR dò chữ trong bbox theo frame
+    mask: str | None = None                         # PNG base64 (vd. logo đã "Tinh chỉnh"), được resize về bbox
 
     @field_validator("bbox")
     @classmethod

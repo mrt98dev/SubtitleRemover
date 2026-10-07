@@ -86,7 +86,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 - `SubtitleTrack(samples: dict[frame_idx, list[bbox]], step)`: `boxes_at(i)` = hộp mẫu trước ∪ mẫu sau (mẫu cách > 2·step thì chỉ lấy mẫu gần); `has_text(i)`.
 - `detect_text_boxes(frames_iter, detector, bbox, step)` → samples (chỉ box giao bbox, cắt theo bbox); `suggest_subtitle_bbox(samples, W, H)` → hợp các box xuất hiện ở ≥ 20% mẫu có chữ, ưu tiên nửa dưới.
 - Test: decode/resize mask; boxes_at nội suy; has_text False giữa hai mẫu rỗng; suggest bỏ box hiếm.
-- [ ] → commit `feat(engine): per-frame subtitle masks from OCR samples, region masks`.
+- [x] → commit `feat(engine): per-frame subtitle masks from OCR samples, region masks`.
 
 ### Task 5: Pipeline dùng OCR, OOM, kiểm tra đĩa
 
