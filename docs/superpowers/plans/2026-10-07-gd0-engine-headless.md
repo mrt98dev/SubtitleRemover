@@ -480,7 +480,7 @@ def probe(path: str, settings: Settings) -> VideoInfo:
 
 **Files:** Create `engine/vsr_engine/media/reader.py`, `engine/vsr_engine/media/writer.py`, `engine/tests/test_media_io.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_media_io.py`:
 ```python
@@ -545,7 +545,7 @@ def test_resolve_encoder_explicit(settings, sample_video):
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement reader** `engine/vsr_engine/media/reader.py`:
+- [x] **Step 2: Implement reader** `engine/vsr_engine/media/reader.py`:
 ```python
 import subprocess
 from collections.abc import Iterator
@@ -593,7 +593,7 @@ def read_frame_jpeg(path: str, t: float, settings: Settings) -> bytes:
     return proc.stdout
 ```
 
-- [ ] **Step 3: Implement writer** `engine/vsr_engine/media/writer.py`:
+- [x] **Step 3: Implement writer** `engine/vsr_engine/media/writer.py`:
 ```python
 import os
 import subprocess
@@ -698,8 +698,8 @@ class VideoWriter:
             self.abort()
 ```
 
-- [ ] **Step 4: Chạy test** → `uv run pytest tests/test_media_io.py -q` → `6 passed`.
-- [ ] **Step 5: Commit** `git add engine && git commit -m "feat(engine): ffmpeg frame reader and writer with audio mux"`
+- [x] **Step 4: Chạy test** → `uv run pytest tests/test_media_io.py -q` → `6 passed`.
+- [x] **Step 5: Commit** `git add engine && git commit -m "feat(engine): ffmpeg frame reader and writer with audio mux"`
 
 ---
 
