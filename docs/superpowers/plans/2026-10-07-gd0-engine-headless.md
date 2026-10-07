@@ -2026,7 +2026,7 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
 
 Giao thức `serve` (để Electron dùng ở GĐ1): bind `127.0.0.1` port ngẫu nhiên, in **một dòng JSON** ra stdout `{"event":"ready","port":N}` rồi chạy server. Token lấy từ env `VSR_TOKEN` (không đặt trên command line để tránh lộ qua danh sách process).
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_cli.py`:
 ```python
@@ -2076,7 +2076,7 @@ def test_serve_announces_port():
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/__main__.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/__main__.py`:
 ```python
 import argparse
 import json
@@ -2161,8 +2161,8 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 3: Chạy test** → `uv run pytest tests/test_cli.py -q` → `3 passed`. Rồi chạy toàn bộ: `uv run pytest -q` → tất cả pass.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): CLI with remove and serve commands"`
+- [x] **Step 3: Chạy test** → `uv run pytest tests/test_cli.py -q` → `3 passed`. Rồi chạy toàn bộ: `uv run pytest -q` → tất cả pass.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): CLI with remove and serve commands"`
 
 ---
 
