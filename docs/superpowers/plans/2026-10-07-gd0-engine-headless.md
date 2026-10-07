@@ -2170,7 +2170,7 @@ if __name__ == "__main__":
 
 **Files:** Create `.github/workflows/engine.yml`, `engine/README.md`.
 
-- [ ] **Step 1: Workflow** `.github/workflows/engine.yml`:
+- [x] **Step 1: Workflow** `.github/workflows/engine.yml`:
 ```yaml
 name: engine
 on:
@@ -2196,7 +2196,7 @@ jobs:
       - run: uv run pytest -q -m "not models"
 ```
 
-- [ ] **Step 2: README** `engine/README.md`:
+- [x] **Step 2: README** `engine/README.md`:
 ````markdown
 # vsr-engine
 
@@ -2236,7 +2236,7 @@ VSR_TOKEN=secret uv run python -m vsr_engine serve   # in {"event":"ready","port
 Biến môi trường: `VSR_MODELS_DIR`, `VSR_FFMPEG`, `VSR_FFPROBE`.
 ````
 
-- [ ] **Step 3: Commit** `git add .github engine/README.md && git commit -m "ci(engine): test on macOS and Windows; add engine README"`
+- [x] **Step 3: Commit** `git add .github engine/README.md && git commit -m "ci(engine): test on macOS and Windows; add engine README"`
 
 ---
 
