@@ -190,7 +190,7 @@ git add .gitignore NOTICE engine && git commit -m "chore(engine): scaffold vsr_e
 
 **Files:** Create `engine/vsr_engine/errors.py`, `engine/vsr_engine/config.py`; Modify `engine/tests/test_config.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 Thêm vào `engine/tests/test_config.py`:
 ```python
@@ -231,7 +231,7 @@ def test_settings_overrides(monkeypatch, tmp_path):
 ```
 Run: `uv run pytest tests/test_config.py -q` → FAIL (`ModuleNotFoundError: vsr_engine.config`).
 
-- [ ] **Step 2: Implement**
+- [x] **Step 2: Implement**
 
 `engine/vsr_engine/errors.py`:
 ```python
@@ -317,9 +317,9 @@ class Settings:
 
 Lưu ý: `find_tool("ffmpeg")` đọc env `VSR_FFMPEG`; `find_tool("ffprobe")` đọc `VSR_FFPROBE`.
 
-- [ ] **Step 3: Chạy test** → `uv run pytest tests/test_config.py -q` → `5 passed`.
+- [x] **Step 3: Chạy test** → `uv run pytest tests/test_config.py -q` → `5 passed`.
 
-- [ ] **Step 4: Commit** `git commit -am "feat(engine): settings and ffmpeg discovery"` (thêm file mới bằng `git add engine`).
+- [x] **Step 4: Commit** `git commit -am "feat(engine): settings and ffmpeg discovery"` (thêm file mới bằng `git add engine`).
 
 ---
 
