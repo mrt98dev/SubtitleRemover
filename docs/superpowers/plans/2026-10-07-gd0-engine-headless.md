@@ -1454,7 +1454,7 @@ git add engine && git commit -m "feat(engine): vendor STTN-det and LAMA inpainte
 
 **Files:** Create `engine/vsr_engine/pipeline.py`, `engine/tests/test_pipeline.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_pipeline.py`:
 ```python
@@ -1529,7 +1529,7 @@ def test_missing_model_fails_before_writing(sample_video, settings, pool, tmp_pa
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/pipeline.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/pipeline.py`:
 ```python
 import threading
 from collections.abc import Callable
@@ -1594,8 +1594,8 @@ def _inpaint_segment(context, frames, regions, quality, inpainters, info, settin
     return seq[n_ctx:]
 ```
 
-- [ ] **Step 3: Chạy test** → `uv run pytest tests/test_pipeline.py -q` → `4 passed`. Nếu `test_removes_static_logo` fail ở ngưỡng `< 4` do encoder: in giá trị thực tế, chỉ nới tới tối đa 6 và ghi lý do trong comment.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): streaming removal pipeline"`
+- [x] **Step 3: Chạy test** → `uv run pytest tests/test_pipeline.py -q` → `4 passed`. Nếu `test_removes_static_logo` fail ở ngưỡng `< 4` do encoder: in giá trị thực tế, chỉ nới tới tối đa 6 và ghi lý do trong comment.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): streaming removal pipeline"`
 
 ---
 
