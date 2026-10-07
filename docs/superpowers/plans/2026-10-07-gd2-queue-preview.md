@@ -61,7 +61,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 **Files:** `engine/vsr_engine/jobs.py`, `engine/tests/test_jobs.py`, `engine/vsr_engine/api/app.py`.
 - `submit(spec, kind="remove", runner=None)`; runner mặc định là runner của manager; runner trả về giá trị → `job.result`; `to_dict` có `kind`, `result`.
 - Test: job kind `x` với runner riêng trả `{"a":1}` → `result` đúng; runner mặc định vẫn chạy; thứ tự FIFO giữ nguyên.
-- [ ] → commit `feat(engine): job kinds with per-job runner and result`.
+- [x] → commit `feat(engine): job kinds with per-job runner and result`.
 
 ### Task 2: Cache + proxy + cắt clip + `/media/file`
 

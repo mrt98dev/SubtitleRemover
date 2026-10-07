@@ -9,24 +9,27 @@ from typing import Any
 
 from vsr_engine.errors import Cancelled, EngineError
 
-Runner = Callable[[Any, Callable[[int, int], None], threading.Event], None]
+Runner = Callable[[Any, Callable[[int, int], None], threading.Event], Any]
 
 
 @dataclass
 class Job:
     id: str
     spec: Any
+    kind: str = "remove"            # remove | proxy | preview | detect | track
     status: str = "queued"          # queued | running | done | failed | cancelled
     progress: float = 0.0
     fps: float | None = None
     eta_seconds: float | None = None
     error: str | None = None
+    result: Any = None
     created_at: float = field(default_factory=time.time)
     cancel: threading.Event = field(default_factory=threading.Event, repr=False)
+    runner: Runner | None = field(default=None, repr=False)
 
     def to_dict(self) -> dict:
         # Không dùng asdict(): nó deepcopy cả threading.Event (không pickle được).
-        d = {f.name: getattr(self, f.name) for f in fields(self) if f.name not in ("cancel", "spec")}
+        d = {f.name: getattr(self, f.name) for f in fields(self) if f.name not in ("cancel", "spec", "runner")}
         d["spec"] = self.spec.model_dump() if hasattr(self.spec, "model_dump") else self.spec
         return d
 
@@ -43,8 +46,8 @@ class JobManager:
         self._worker = threading.Thread(target=self._loop, daemon=True)
         self._worker.start()
 
-    def submit(self, spec: Any) -> Job:
-        job = Job(id=uuid.uuid4().hex[:12], spec=spec)
+    def submit(self, spec: Any, kind: str = "remove", runner: Runner | None = None) -> Job:
+        job = Job(id=uuid.uuid4().hex[:12], spec=spec, kind=kind, runner=runner)
         with self._lock:
             self._jobs[job.id] = job
         self._emit(job)
@@ -93,7 +96,7 @@ class JobManager:
                 self._emit(job)
 
             try:
-                self._runner(job.spec, on_progress, job.cancel)
+                job.result = (job.runner or self._runner)(job.spec, on_progress, job.cancel)
                 job.status, job.progress, job.eta_seconds = "done", 1.0, 0.0
             except Cancelled:
                 job.status = "cancelled"

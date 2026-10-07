@@ -68,3 +68,21 @@ def test_list_and_unknown():
     assert jm.get("nope") is None
     assert jm.cancel("nope") is False
     jm.shutdown()
+
+
+def test_job_kinds_with_custom_runner_and_result():
+    def default(spec, on_progress, cancel):
+        return None
+
+    def custom(spec, on_progress, cancel):
+        on_progress(1, 1)
+        return {"a": spec}
+
+    jm = JobManager(default)
+    a = jm.submit("x", kind="detect", runner=custom)
+    b = jm.submit("y")
+    assert wait(lambda: jm.get(b.id).status == "done")
+    d = jm.get(a.id).to_dict()
+    assert d["kind"] == "detect" and d["result"] == {"a": "x"} and d["status"] == "done"
+    assert jm.get(b.id).to_dict()["kind"] == "remove" and jm.get(b.id).result is None
+    jm.shutdown()
