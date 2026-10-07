@@ -180,7 +180,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - Dropzone: kéo-thả hoặc nút "Chọn video" (dialog); chỉ nhận đuôi video phổ biến; probe lỗi → thông báo.
 - JobPanel: chọn chất lượng (High disabled), Xử lý → submit; tiến độ %, fps, ETA; Huỷ; xong → "Mở thư mục" (`shell:showItem`); lỗi → thông điệp + "Thử lại".
 - Test geometry + store (buildSpec scale/đặt tên đúng, applyJobEvent cập nhật đúng job).
-- [ ] → commit `feat(app): remover tool (drop, viewer, bbox, quality, progress)`.
+- [x] → commit `feat(app): remover tool (drop, viewer, bbox, quality, progress)`.
 
 ### Task 13: Công cụ Settings
 
