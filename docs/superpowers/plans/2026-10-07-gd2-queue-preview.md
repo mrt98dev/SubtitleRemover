@@ -76,7 +76,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 **Files:** `pyproject.toml` (+onnxruntime), `detect/__init__.py`, `detect/ocr.py`, `inpaint/registry.py` (`MODEL_FILES["ppocr-det"]`), `tests/test_ocr.py`, `scripts/fetch_models.py` (+ppocr-det).
 - `db_postprocess(prob, thresh=0.3, box_thresh=0.5, unclip=1.6, min_size=3) -> list[(x,y,w,h)]` (toạ độ map xác suất); `TextDetector(model_path)`: resize cạnh dài ≤ 960 (bội 32), chuẩn hoá ImageNet, chạy ONNX, map box về ảnh gốc; `detect(img_bgr) -> list[bbox]`.
 - Test (không cần model): prob map nhân tạo có 2 khối → 2 box đúng vị trí (sai số ≤ vài px, đã unclip); khối nhỏ hơn min_size bị bỏ. Test `models`: ảnh nền đen có chữ `cv2.putText` → ≥1 box chồng lên vùng chữ.
-- [ ] → commit `feat(engine): onnx text detector (PP-OCRv5 mobile det)`.
+- [x] → commit `feat(engine): onnx text detector (PP-OCRv5 mobile det)`.
 
 ### Task 4: Mask theo frame cho subtitle auto + Region.detect/mask
 

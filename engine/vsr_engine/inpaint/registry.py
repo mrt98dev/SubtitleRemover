@@ -13,6 +13,7 @@ _BY_QUALITY = {
 MODEL_FILES = {
     "sttn": Path("sttn-det") / "sttn.pth",
     "lama": Path("big-lama") / "big-lama.pt",
+    "ppocr-det": Path("ppocr-det") / "ppocrv5_mobile_det.onnx",
 }
 
 

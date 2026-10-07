@@ -25,7 +25,7 @@ def test_requires_token(client):
 def test_info(client):
     info = client.get("/system/info", headers=H).json()
     assert info["device"]["kind"] == "cpu"
-    assert set(info["models"]) == {"sttn", "lama"}
+    assert set(info["models"]) == {"sttn", "lama", "ppocr-det"}
 
 
 def test_probe_and_frame(client, sample_video):

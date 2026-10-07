@@ -13,6 +13,7 @@ dependencies = [
   "uvicorn>=0.30",
   "psutil>=5.9",
   "websockets>=13",
+  "onnxruntime>=1.18",
 ]
 
 [dependency-groups]
