@@ -2242,7 +2242,7 @@ Biến môi trường: `VSR_MODELS_DIR`, `VSR_FFMPEG`, `VSR_FFPROBE`.
 
 ### Task 15: Kiểm chứng thủ công (tiêu chí hoàn thành GĐ0)
 
-- [ ] **macOS Apple Silicon:** `uv run pytest -q` (kể cả test `models`) pass; `/system/info` báo `device.kind == "mps"`. Chạy CLI `remove` trên một video thật 1080p có hardsub, `--quality balanced` và `fast`, mở output kiểm tra: subtitle biến mất, audio khớp, ghi lại fps xử lý.
+- [x] **macOS Apple Silicon:** `uv run pytest -q` (kể cả test `models`) pass; `/system/info` báo `device.kind == "mps"`. Chạy CLI `remove` trên một video thật 1080p có hardsub, `--quality balanced` và `fast`, mở output kiểm tra: subtitle biến mất, audio khớp, ghi lại fps xử lý.
 - [ ] **Windows (NVIDIA):** cài torch CUDA theo README, `/system/info` báo `cuda`; chạy CLI như trên, encoder auto chọn `h264_nvenc`.
 - [ ] **Windows (AMD/Intel, DirectML):** cài torch-directml theo README, báo `dml`; STTN chạy trên DML, LAMA trên CPU; chạy CLI `--quality fast` thành công.
 - [ ] **Windows CPU:** `--device cpu` chạy xong video 10 giây.
