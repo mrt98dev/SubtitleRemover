@@ -1603,7 +1603,7 @@ def _inpaint_segment(context, frames, regions, quality, inpainters, info, settin
 
 **Files:** Create `engine/vsr_engine/jobs.py`, `engine/tests/test_jobs.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_jobs.py`:
 ```python
@@ -1680,7 +1680,7 @@ def test_list_and_unknown():
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/jobs.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/jobs.py`:
 ```python
 import queue
 import threading
@@ -1789,8 +1789,8 @@ class JobManager:
             self._emit(job)
 ```
 
-- [ ] **Step 3: Chạy test** → `4 passed`.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): single-worker job manager"`
+- [x] **Step 3: Chạy test** → `4 passed`.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): single-worker job manager"`
 
 ---
 
