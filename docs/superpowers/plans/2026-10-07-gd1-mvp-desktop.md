@@ -132,7 +132,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - `ffmpeg.ts`: `findFfmpeg(resourcesBin)` → bundled hoặc PATH + `/opt/homebrew/bin`, `/usr/local/bin`.
 - `fake-engine.mjs`: HTTP server Node in dòng ready, kiểm token; biến môi trường `FAKE_CRASH_AFTER_MS` để tự thoát.
 - Test: ready + health; token sai → health 401 (fake kiểm token); crash → tự restart (port mới, emit `restarted`); vượt maxRestarts → `failed`; stop không restart; ready timeout → lỗi.
-- [ ] Test → code → pass → commit `feat(app): sidecar lifecycle manager`.
+- [x] Test → code → pass → commit `feat(app): sidecar lifecycle manager`.
 
 ### Task 8: Main wiring — log, paths, IPC, preload
 
