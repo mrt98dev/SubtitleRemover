@@ -102,7 +102,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 **Files:** `media/sampler.py`, `detect/logo.py`, `tests/test_logo.py`.
 - `sample_crops(path, bbox, n, settings, time_range)` (ffmpeg `-vf fps,crop` rawvideo); `refine_logo_mask(crops) -> np.ndarray (h,w) 0/255 | None`.
 - Test: clip tổng hợp nền `testsrc2` chuyển động + logo hình tròn trắng cố định trong bbox lớn hơn → mask phủ hình tròn (IoU ≥ 0.6) và không phủ phần lớn nền; nền tĩnh hoàn toàn → None (không phân biệt được).
-- [ ] → commit `feat(engine): temporal-variance logo mask refinement`.
+- [x] → commit `feat(engine): temporal-variance logo mask refinement`.
 
 ### Task 7: API remover — preview, detect-subtitles, refine-logo
 
