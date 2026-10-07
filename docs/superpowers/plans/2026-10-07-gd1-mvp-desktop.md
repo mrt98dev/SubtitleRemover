@@ -168,7 +168,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 
 - Hiển thị phần cứng (GPU, pack đề xuất; Windows cho chọn CUDA/DirectML/CPU), dung lượng tải, nút Tải xuống, tiến độ (bytes, tốc độ, % theo file), Huỷ, Thử lại (resume).
 - `format.ts`: `formatBytes`, `formatDuration`, `formatSpeed` (test).
-- [ ] → commit `feat(app): first-run setup screen`.
+- [x] → commit `feat(app): first-run setup screen`.
 
 ### Task 12: Công cụ Remover (UX A)
 
