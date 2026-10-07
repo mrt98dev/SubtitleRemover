@@ -143,7 +143,7 @@ Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p t
 - IPC (`ipcMain.handle`): `settings:get|update`, `runtime:status`, `runtime:install` (progress qua `webContents.send('runtime:progress')`), `runtime:cancel`, `engine:get` (`{status, port, token, error}`), `engine:restart`, `dialog:openVideos`, `dialog:chooseDir`, `shell:showItem`, `shell:openPath`, `app:info` (platform, version, gpus). Event `engine:status`.
 - `index.ts`: một instance (`requestSingleInstanceLock`), BrowserWindow (`contextIsolation`, `sandbox`, không nodeIntegration), CSP trong index.html cho phép `connect-src http://127.0.0.1:* ws://127.0.0.1:*`, `img-src blob: data:`; khi runtime sẵn sàng thì start sidecar với env `VSR_MODELS_DIR`, `VSR_FFMPEG/FFPROBE`, `PYTHONPATH`, `--device`; `before-quit` → `sidecar.stop()`.
 - Preload: `contextBridge.exposeInMainWorld('api', …)` + `getPathForFile` (webUtils).
-- [ ] typecheck/lint/test pass → commit `feat(app): main process wiring, IPC and preload API`.
+- [x] typecheck/lint/test pass → commit `feat(app): main process wiring, IPC and preload API`.
 
 ### Task 9: i18n + shell + sidebar + registry công cụ
 
