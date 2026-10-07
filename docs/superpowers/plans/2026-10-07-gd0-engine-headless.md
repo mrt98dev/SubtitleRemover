@@ -1811,7 +1811,7 @@ Endpoint (mọi request cần header `Authorization: Bearer <token>`; WebSocket 
 | POST | `/jobs/{id}/cancel` | huỷ |
 | WS | `/jobs/events?token=` | stream `{"type":"job.updated","job":{…}}` |
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_api.py`:
 ```python
@@ -1892,7 +1892,7 @@ def test_cancel_unknown_404(client):
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/api/app.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/api/app.py`:
 ```python
 import asyncio
 import secrets
@@ -2015,8 +2015,8 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
     return app
 ```
 
-- [ ] **Step 3: Chạy test** → `uv run pytest tests/test_api.py -q` → `7 passed`.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): FastAPI server with token auth and job events"`
+- [x] **Step 3: Chạy test** → `uv run pytest tests/test_api.py -q` → `7 passed`.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): FastAPI server with token auth and job events"`
 
 ---
 

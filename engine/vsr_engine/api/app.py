@@ -1,0 +1,119 @@
+import asyncio
+import secrets
+from contextlib import asynccontextmanager
+
+from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect, status
+from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel
+
+from vsr_engine import __version__
+from vsr_engine.config import Settings
+from vsr_engine.device import DeviceInfo
+from vsr_engine.errors import EngineError
+from vsr_engine.inpaint.registry import MODEL_FILES, InpainterPool
+from vsr_engine.jobs import JobManager
+from vsr_engine.media.probe import probe
+from vsr_engine.media.reader import read_frame_jpeg
+from vsr_engine.pipeline import run_removal
+from vsr_engine.project import RemoveSpec
+
+
+class PathBody(BaseModel):
+    path: str
+
+
+def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
+    pool = InpainterPool(settings, device)
+    subscribers: set[asyncio.Queue] = set()
+    state: dict = {}
+
+    def broadcast(event: dict) -> None:  # gọi từ worker thread
+        loop = state.get("loop")
+        if loop is None:
+            return
+        for q in list(subscribers):
+            loop.call_soon_threadsafe(q.put_nowait, event)
+
+    def runner(spec, on_progress, cancel):
+        run_removal(spec, settings, pool, on_progress=on_progress, cancel=cancel)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        state["loop"] = asyncio.get_running_loop()
+        state["jobs"] = JobManager(runner, on_event=broadcast)
+        yield
+        state["jobs"].shutdown()
+
+    app = FastAPI(title="vsr-engine", version=__version__, lifespan=lifespan)
+
+    def auth(request: Request) -> None:
+        if not secrets.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}"):
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token")
+
+    def jobs() -> JobManager:
+        return state["jobs"]
+
+    @app.exception_handler(EngineError)
+    async def _engine_error(_, exc: EngineError):
+        return JSONResponse({"detail": str(exc)}, status_code=400)
+
+    @app.get("/system/health", dependencies=[Depends(auth)])
+    def health():
+        return {"status": "ok", "version": __version__}
+
+    @app.get("/system/info", dependencies=[Depends(auth)])
+    def info():
+        return {
+            "version": __version__,
+            "device": {"kind": device.kind, "name": device.name},
+            "ffmpeg": settings.ffmpeg,
+            "models_dir": str(settings.models_dir),
+            "models": {n: (settings.models_dir / p).exists() for n, p in MODEL_FILES.items()},
+        }
+
+    @app.post("/media/probe", dependencies=[Depends(auth)])
+    def media_probe(body: PathBody):
+        return probe(body.path, settings).to_dict()
+
+    @app.get("/media/frame", dependencies=[Depends(auth)])
+    def media_frame(path: str, t: float = 0.0):
+        return Response(read_frame_jpeg(path, t, settings), media_type="image/jpeg")
+
+    @app.post("/remover/jobs", status_code=201, dependencies=[Depends(auth)])
+    def remover_submit(spec: RemoveSpec):
+        return jobs().submit(spec).to_dict()
+
+    @app.get("/jobs", dependencies=[Depends(auth)])
+    def jobs_list():
+        return [j.to_dict() for j in jobs().list()]
+
+    @app.get("/jobs/{job_id}", dependencies=[Depends(auth)])
+    def jobs_get(job_id: str):
+        job = jobs().get(job_id)
+        if job is None:
+            raise HTTPException(404, "job not found")
+        return job.to_dict()
+
+    @app.post("/jobs/{job_id}/cancel", dependencies=[Depends(auth)])
+    def jobs_cancel(job_id: str):
+        if jobs().get(job_id) is None:
+            raise HTTPException(404, "job not found")
+        return {"cancelled": jobs().cancel(job_id)}
+
+    @app.websocket("/jobs/events")
+    async def jobs_events(ws: WebSocket):
+        if not secrets.compare_digest(ws.query_params.get("token", ""), token):
+            await ws.close(code=1008)
+            return
+        await ws.accept()
+        q: asyncio.Queue = asyncio.Queue()
+        subscribers.add(q)
+        try:
+            while True:
+                await ws.send_json(await q.get())
+        except WebSocketDisconnect:
+            pass
+        finally:
+            subscribers.discard(q)
+
+    return app
