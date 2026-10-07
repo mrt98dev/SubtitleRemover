@@ -707,7 +707,7 @@ class VideoWriter:
 
 **Files:** Create `engine/vsr_engine/project.py`, `engine/vsr_engine/masks.py`, `engine/tests/test_masks.py`.
 
-- [ ] **Step 1: Viết test fail**
+- [x] **Step 1: Viết test fail**
 
 `engine/tests/test_masks.py`:
 ```python
@@ -756,7 +756,7 @@ def test_spec_rejects_unsupported():
 ```
 Run → FAIL.
 
-- [ ] **Step 2: Implement** `engine/vsr_engine/project.py`:
+- [x] **Step 2: Implement** `engine/vsr_engine/project.py`:
 ```python
 from typing import Literal
 
@@ -822,8 +822,8 @@ def build_mask(regions: list[Region], size: tuple[int, int], dilate_px: int) -> 
     return mask
 ```
 
-- [ ] **Step 3: Chạy test** → `4 passed`.
-- [ ] **Step 4: Commit** `git add engine && git commit -m "feat(engine): region model and mask building"`
+- [x] **Step 3: Chạy test** → `4 passed`.
+- [x] **Step 4: Commit** `git add engine && git commit -m "feat(engine): region model and mask building"`
 
 ---
 
