@@ -6,13 +6,14 @@ interface Props {
   onFiles: (paths: string[]) => void
   multiple?: boolean
   compact?: boolean
+  label?: string
   error?: string | null
 }
 
 export const isVideoPath = (p: string): boolean => VIDEO_EXTENSIONS.includes(p.split('.').pop()?.toLowerCase() ?? '')
 
 /** Vùng kéo-thả video + nút chọn file (hộp thoại hệ thống qua main process). */
-export default function MediaDropzone({ onFiles, multiple = true, compact = false, error }: Props): React.JSX.Element {
+export default function MediaDropzone({ onFiles, multiple = true, compact = false, label, error }: Props): React.JSX.Element {
   const { t } = useTranslation()
   const [over, setOver] = useState(false)
   const [rejected, setRejected] = useState<string | null>(null)
@@ -26,7 +27,7 @@ export default function MediaDropzone({ onFiles, multiple = true, compact = fals
 
   const browse = async (): Promise<void> => accept(await window.api.openVideos())
 
-  if (compact) return <button onClick={() => void browse()}>{t('remover.chooseVideo')}</button>
+  if (compact) return <button onClick={() => void browse()}>{label ?? t('remover.chooseVideo')}</button>
 
   return (
     <div

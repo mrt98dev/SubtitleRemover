@@ -1,20 +1,65 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Bbox, RegionKind } from '@shared/types'
+import type { ApiClient } from '../../shared/apiClient'
 import { clampBbox } from '../../shared/geometry'
-import { useRemover } from './store'
+import { selectedItem, useRemover } from './store'
 
 export const KINDS_V1: RegionKind[] = ['subtitle', 'static_logo']
 
-export default function RegionsPanel({ disabled }: { disabled?: boolean }): React.JSX.Element {
+export default function RegionsPanel({ api, disabled }: { api: ApiClient; disabled?: boolean }): React.JSX.Element {
   const { t } = useTranslation()
-  const { video, regions, selectedId, addRegion, updateRegion, removeRegion, select } = useRemover()
+  const store = useRemover()
+  const { addRegion, updateRegion, removeRegion } = store
+  const item = selectedItem(store)
+  const video = item?.info ?? null
+  const regions = item?.regions ?? []
+  const selectedId = store.selectedRegionId
+  const select = store.selectRegion
   const selected = regions.find((r) => r.id === selectedId) ?? null
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState<string | null>(null)
+
+  /** Chạy job detect toàn khung → đặt bbox = vùng phụ đề gợi ý. */
+  const findSubtitle = async (): Promise<void> => {
+    if (!selected || !video) return
+    setBusy(true)
+    setNote(null)
+    try {
+      const job = await api.detectSubtitles(video.path)
+      const done = await waitJob(api, job.id)
+      const sug = (done.result as { suggested: Bbox | null } | null)?.suggested ?? null
+      if (sug) updateRegion(selected.id, { bbox: clampBbox(sug, video.width, video.height), mask: null })
+      else setNote(t('regions.notFound'))
+    } catch (e) {
+      setNote((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const refine = async (): Promise<void> => {
+    if (!selected || !video) return
+    setBusy(true)
+    setNote(null)
+    try {
+      const r = await api.refineLogo(video.path, selected.bbox, selected.time_range ?? null)
+      if (r.mask) {
+        updateRegion(selected.id, { mask: r.mask })
+        setNote(t('regions.refined'))
+      } else setNote(t('regions.refineFailed'))
+    } catch (e) {
+      setNote((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const setBboxAt = (i: number, v: number): void => {
     if (!selected || !video || !Number.isFinite(v)) return
     const b = [...selected.bbox] as Bbox
     b[i] = v
-    updateRegion(selected.id, { bbox: clampBbox(b, video.width, video.height) })
+    updateRegion(selected.id, { bbox: clampBbox(b, video.width, video.height), mask: null }) // đổi bbox → bỏ mask tinh chỉnh
   }
 
   return (
@@ -24,10 +69,10 @@ export default function RegionsPanel({ disabled }: { disabled?: boolean }): Reac
           <h3>{t('regions.title')}</h3>
         </div>
         <div className="row">
-          <button disabled={disabled} onClick={() => addRegion('subtitle')}>
+          <button disabled={disabled || !video} onClick={() => addRegion('subtitle')}>
             {t('regions.addSubtitle')}
           </button>
-          <button disabled={disabled} onClick={() => addRegion('static_logo')}>
+          <button disabled={disabled || !video} onClick={() => addRegion('static_logo')}>
             {t('regions.addLogo')}
           </button>
         </div>
@@ -62,7 +107,10 @@ export default function RegionsPanel({ disabled }: { disabled?: boolean }): Reac
             <select
               value={selected.kind}
               disabled={disabled}
-              onChange={(e) => updateRegion(selected.id, { kind: e.target.value as RegionKind })}
+              onChange={(e) => {
+                const kind = e.target.value as RegionKind
+                updateRegion(selected.id, { kind, detect: kind === 'subtitle' ? 'auto' : 'fixed', mask: null })
+              }}
             >
               {KINDS_V1.map((k) => (
                 <option key={k} value={k}>
@@ -79,8 +127,47 @@ export default function RegionsPanel({ disabled }: { disabled?: boolean }): Reac
               ))}
             </div>
           </div>
+          {selected.kind === 'subtitle' && (
+            <>
+              <label className="row">
+                <input
+                  type="checkbox"
+                  checked={(selected.detect ?? 'fixed') === 'auto'}
+                  disabled={disabled}
+                  onChange={(e) => updateRegion(selected.id, { detect: e.target.checked ? 'auto' : 'fixed' })}
+                />
+                <span>{t('regions.autoDetect')}</span>
+              </label>
+              <button disabled={disabled || busy} onClick={() => void findSubtitle()}>
+                {busy ? t('regions.finding') : t('regions.findSubtitle')}
+              </button>
+            </>
+          )}
+          {selected.kind === 'static_logo' && (
+            <div className="row">
+              <button disabled={disabled || busy} onClick={() => void refine()}>
+                {busy ? t('regions.finding') : t('regions.refine')}
+              </button>
+              {selected.mask && (
+                <button disabled={disabled} onClick={() => updateRegion(selected.id, { mask: null })}>
+                  {t('regions.unrefine')}
+                </button>
+              )}
+            </div>
+          )}
+          {note && <span className="muted small">{note}</span>}
         </div>
       )}
     </>
   )
+}
+
+/** Chờ một job tới trạng thái kết thúc (poll nhẹ; dùng cho detect — job ngắn). */
+async function waitJob(api: ApiClient, id: string): Promise<import('@shared/types').Job> {
+  for (;;) {
+    const j = await api.getJob(id)
+    if (j.status === 'done') return j
+    if (j.status === 'failed' || j.status === 'cancelled') throw new Error(j.error ?? j.status)
+    await new Promise((r) => setTimeout(r, 500))
+  }
 }

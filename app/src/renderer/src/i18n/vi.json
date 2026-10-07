@@ -48,6 +48,29 @@
     "cancelled": "Đã huỷ tải",
     "continue": "Tiếp tục"
   },
+  "queue": {
+    "title": "Hàng đợi",
+    "add": "+ Thêm",
+    "regions": "{{count}} vùng",
+    "applyAll": "Áp dụng cho cả hàng đợi",
+    "applyHint": "Sao chép các vùng và chất lượng sang mọi video khác (tự scale theo độ phân giải)",
+    "processAll": "Xử lý tất cả ({{count}})",
+    "status": {
+      "queued": "Đang chờ",
+      "running": "Đang xử lý",
+      "done": "Xong",
+      "failed": "Lỗi",
+      "cancelled": "Đã huỷ"
+    }
+  },
+  "preview": {
+    "button": "Preview 5s",
+    "running": "Đang tạo preview…",
+    "before": "Trước",
+    "after": "Sau",
+    "close": "Đóng preview",
+    "failed": "Preview thất bại"
+  },
   "remover": {
     "dropTitle": "Kéo-thả video vào đây",
     "dropHint": "hoặc",
@@ -67,7 +90,15 @@
     "kinds": { "subtitle": "Phụ đề", "static_logo": "Logo tĩnh", "moving_watermark": "Watermark động" },
     "properties": "Thuộc tính",
     "kind": "Loại",
-    "position": "Vị trí (x, y, rộng, cao)"
+    "position": "Vị trí (x, y, rộng, cao)",
+    "autoDetect": "Tự dò chữ (OCR) trong vùng",
+    "findSubtitle": "Tự tìm vùng phụ đề",
+    "finding": "Đang dò…",
+    "notFound": "Không tìm thấy chữ.",
+    "refine": "Tinh chỉnh",
+    "unrefine": "Bỏ tinh chỉnh",
+    "refined": "Đã tinh chỉnh mask logo",
+    "refineFailed": "Không tách được logo khỏi nền, giữ nguyên vùng."
   },
   "quality": {
     "title": "Chất lượng",

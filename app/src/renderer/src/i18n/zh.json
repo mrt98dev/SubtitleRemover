@@ -48,6 +48,29 @@
     "cancelled": "已取消下载",
     "continue": "继续"
   },
+  "queue": {
+    "title": "队列",
+    "add": "+ 添加",
+    "regions": "{{count}} 个区域",
+    "applyAll": "应用到整个队列",
+    "applyHint": "将区域和质量复制到其他所有视频（按分辨率缩放）",
+    "processAll": "全部处理（{{count}}）",
+    "status": {
+      "queued": "等待中",
+      "running": "处理中",
+      "done": "完成",
+      "failed": "错误",
+      "cancelled": "已取消"
+    }
+  },
+  "preview": {
+    "button": "预览 5 秒",
+    "running": "正在生成预览…",
+    "before": "处理前",
+    "after": "处理后",
+    "close": "关闭预览",
+    "failed": "预览失败"
+  },
   "remover": {
     "dropTitle": "将视频拖到这里",
     "dropHint": "或",
@@ -67,7 +90,15 @@
     "kinds": { "subtitle": "字幕", "static_logo": "静态水印", "moving_watermark": "动态水印" },
     "properties": "属性",
     "kind": "类型",
-    "position": "位置（x, y, 宽, 高）"
+    "position": "位置（x, y, 宽, 高）",
+    "autoDetect": "在区域内自动检测文字 (OCR)",
+    "findSubtitle": "自动查找字幕区域",
+    "finding": "检测中…",
+    "notFound": "未找到文字。",
+    "refine": "精修",
+    "unrefine": "取消精修",
+    "refined": "已精修 Logo 蒙版",
+    "refineFailed": "无法从背景中分离 Logo，保留原区域。"
   },
   "quality": {
     "title": "质量",

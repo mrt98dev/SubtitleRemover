@@ -124,21 +124,21 @@ app/resources/runtime-manifest.json   # + ppocr-det
 **Files:** `tools/remover/store.ts`, `model.ts`, `QueuePanel.tsx`, `RemoverTool.tsx`, `JobPanel.tsx`, `RegionsPanel.tsx`, i18n, tests `removerStore.test.ts`.
 - Item `{id, path, info|null, error, regions, quality, job, proxy}`; `addFiles(paths)` (bỏ trùng), `removeItem`, `selectItem`, `applyRegionsToAll()` (scale bbox theo độ phân giải; mask giữ nguyên vì engine resize theo bbox), `processAll()` (submit mọi item có region và chưa chạy/đã lỗi), item hiển thị trạng thái/tiến độ.
 - Test: addFiles bỏ trùng; applyRegionsToAll scale đúng và id region giữ; buildSpecs bỏ item không có region; job event cập nhật đúng item.
-- [ ] → commit `feat(app): batch queue with apply-regions-to-all`.
+- [x] → commit `feat(app): batch queue with apply-regions-to-all`.
 
 ### Task 10: Proxy playback trong Viewer + Preview 5s Trước/Sau
 
 **Files:** `shared/Viewer.tsx`, `tools/remover/PreviewBar.tsx`, `RemoverTool.tsx`, i18n.
 - Khi thêm item: gọi `proxy` → lưu path; Viewer có prop `videoUrl` → `<video>` (muted, seek theo time, Play/Pause), fallback ảnh frame.
 - Nút "Preview 5s" (ở vị trí đang xem) → job preview → hai nút "Trước"/"Sau" phát lặp clip tương ứng (ẩn khung region khi xem "Sau"); "Đóng preview".
-- [ ] → commit `feat(app): proxy playback and 5s before/after preview`.
+- [x] → commit `feat(app): proxy playback and 5s before/after preview`.
 
 ### Task 11: UI OCR subtitle + Tinh chỉnh logo
 
 **Files:** `RegionsPanel.tsx`, `Viewer.tsx` (hiển thị mask tinh chỉnh), `model.ts`, i18n.
 - Vùng Phụ đề: checkbox "Tự dò chữ (OCR) trong vùng" (`detect: auto`, mặc định bật); nút "Tự tìm vùng phụ đề" → job detect toàn khung → đặt bbox = `suggested`.
 - Vùng Logo: nút "Tinh chỉnh" → `refine-logo` → `mask`; hiển thị mask (ảnh PNG phủ màu) trong box; "Bỏ tinh chỉnh". Đổi bbox → xoá mask.
-- [ ] → commit `feat(app): OCR subtitle options and logo mask refine UI`.
+- [x] → commit `feat(app): OCR subtitle options and logo mask refine UI`.
 
 ### Task 12: Auto-update
 

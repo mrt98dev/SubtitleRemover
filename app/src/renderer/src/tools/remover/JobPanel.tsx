@@ -5,7 +5,7 @@ import type { Quality } from '@shared/types'
 import { useApp } from '../../appStore'
 import type { ApiClient } from '../../shared/apiClient'
 import { buildSpec, isActive } from './model'
-import { useRemover } from './store'
+import { selectedItem, useRemover } from './store'
 
 const QUALITIES: { id: Quality; enabled: boolean }[] = [
   { id: 'fast', enabled: true },
@@ -16,15 +16,20 @@ const QUALITIES: { id: Quality; enabled: boolean }[] = [
 export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element {
   const { t } = useTranslation()
   const settings = useApp((s) => s.settings)!
-  const { video, regions, quality, setQuality, job, setJob } = useRemover()
+  const store = useRemover()
+  const item = selectedItem(store)
+  const { setQuality, setItemJob } = store
+  const regions = item?.regions ?? []
+  const quality = item?.quality ?? 'balanced'
+  const job = item?.job ?? null
   const [error, setError] = useState<string | null>(null)
   const active = isActive(job)
 
   const submit = async (): Promise<void> => {
-    if (!video) return
+    if (!item?.info) return
     setError(null)
     try {
-      setJob(await api.submitRemove(buildSpec(video, regions, quality, settings)))
+      setItemJob(item.id, await api.submitRemove(buildSpec(item, settings)))
     } catch (e) {
       setError((e as Error).message)
     }

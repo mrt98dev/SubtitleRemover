@@ -48,6 +48,29 @@
     "cancelled": "Download cancelled",
     "continue": "Continue"
   },
+  "queue": {
+    "title": "Queue",
+    "add": "+ Add",
+    "regions": "{{count}} regions",
+    "applyAll": "Apply to whole queue",
+    "applyHint": "Copy regions and quality to all other videos (scaled to resolution)",
+    "processAll": "Process all ({{count}})",
+    "status": {
+      "queued": "Waiting",
+      "running": "Processing",
+      "done": "Done",
+      "failed": "Error",
+      "cancelled": "Cancelled"
+    }
+  },
+  "preview": {
+    "button": "Preview 5s",
+    "running": "Creating preview…",
+    "before": "Before",
+    "after": "After",
+    "close": "Close preview",
+    "failed": "Preview failed"
+  },
   "remover": {
     "dropTitle": "Drop videos here",
     "dropHint": "or",
@@ -67,7 +90,15 @@
     "kinds": { "subtitle": "Subtitle", "static_logo": "Static logo", "moving_watermark": "Moving watermark" },
     "properties": "Properties",
     "kind": "Type",
-    "position": "Position (x, y, width, height)"
+    "position": "Position (x, y, width, height)",
+    "autoDetect": "Auto-detect text (OCR) in region",
+    "findSubtitle": "Find subtitle region",
+    "finding": "Detecting…",
+    "notFound": "No text found.",
+    "refine": "Refine",
+    "unrefine": "Remove refinement",
+    "refined": "Logo mask refined",
+    "refineFailed": "Could not separate the logo from the background; keeping the box."
   },
   "quality": {
     "title": "Quality",

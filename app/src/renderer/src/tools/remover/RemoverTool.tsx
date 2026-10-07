@@ -1,23 +1,28 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDuration } from '@shared/format'
+import type { PreviewResult } from '@shared/types'
 import { useApp } from '../../appStore'
 import MediaDropzone from '../../shared/MediaDropzone'
 import { useEngine } from '../../shared/useEngine'
 import Viewer from '../../shared/Viewer'
 import JobPanel from './JobPanel'
-import { isActive } from './model'
+import { buildSpec, isActive, isPending, uniqueOutputs } from './model'
+import PreviewBar from './PreviewBar'
+import QueuePanel from './QueuePanel'
 import RegionsPanel from './RegionsPanel'
-import { useRemover } from './store'
+import { selectedItem, useRemover } from './store'
 
 export default function RemoverTool(): React.JSX.Element | null {
   const { t } = useTranslation()
   const api = useEngine()
   const engineStatus = useApp((s) => s.engine.status)
+  const settings = useApp((s) => s.settings)
   const s = useRemover()
-  const [probing, setProbing] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const jobActive = isActive(s.job)
+  const [playing, setPlaying] = useState(false)
+  const item = selectedItem(s)
+  const jobActive = isActive(item?.job ?? null)
 
   useEffect(() => {
     if (!api) return
@@ -26,80 +31,127 @@ export default function RemoverTool(): React.JSX.Element | null {
 
   // Engine chết giữa chừng → job đang chạy coi như lỗi (spec mục 5), người dùng bấm Thử lại.
   useEffect(() => {
-    const job = useRemover.getState().job
-    if (engineStatus !== 'ready' && isActive(job)) useRemover.getState().setJob({ ...job!, status: 'failed', error: t('engine.crashed') })
+    if (engineStatus !== 'ready') useRemover.getState().failActiveJobs(t('engine.crashed'))
   }, [engineStatus, t])
 
-  const openVideo = async (paths: string[]): Promise<void> => {
+  // Đổi video / preview thì dừng phát.
+  useEffect(() => setPlaying(false), [s.selectedItemId, s.preview?.itemId])
+
+  const addVideos = async (paths: string[]): Promise<void> => {
     if (!api || !paths.length) return
-    setProbing(true)
     setError(null)
-    try {
-      s.setVideo(await api.probe(paths[0]))
-    } catch (e) {
-      setError((e as Error).message)
-    } finally {
-      setProbing(false)
+    const added = useRemover.getState().addFiles(paths)
+    for (const it of added) {
+      try {
+        useRemover.getState().setItemInfo(it.id, await api.probe(it.path))
+      } catch (e) {
+        useRemover.getState().setItemInfo(it.id, null, (e as Error).message)
+        continue
+      }
+      try {
+        const p = await api.proxy(it.path)
+        if (p.result) useRemover.getState().setProxy(it.id, p.result.path)
+        else if (p.job) useRemover.getState().setProxy(it.id, null, p.job.id)
+      } catch {
+        // proxy lỗi → vẫn dùng ảnh frame
+      }
+    }
+  }
+
+  const processAll = async (): Promise<void> => {
+    if (!api || !settings) return
+    setError(null)
+    const pending = useRemover.getState().items.filter(isPending)
+    const specs = uniqueOutputs(pending.map((it) => buildSpec(it, settings)))
+    for (const [i, it] of pending.entries()) {
+      try {
+        useRemover.getState().setItemJob(it.id, await api.submitRemove(specs[i]))
+      } catch (e) {
+        setError((e as Error).message)
+      }
     }
   }
 
   const labels = useMemo(
-    () => Object.fromEntries(s.regions.map((r, i) => [r.id, `${t(`regions.kinds.${r.kind}`)} ${i + 1}`])),
-    [s.regions, t]
+    () => Object.fromEntries((item?.regions ?? []).map((r, i) => [r.id, `${t(`regions.kinds.${r.kind}`)} ${i + 1}`])),
+    [item?.regions, t]
   )
 
   if (!api) return null
-  if (!s.video) {
+  if (!s.items.length) {
     return (
       <div className="center-pane" style={{ height: '100%' }}>
-        {probing ? <div className="center-screen muted">{t('remover.probing')}</div> : <MediaDropzone onFiles={(p) => void openVideo(p)} multiple={false} error={error} />}
+        <MediaDropzone onFiles={(p) => void addVideos(p)} error={error} />
       </div>
     )
   }
 
-  const v = s.video
-  const step = 1 / (v.fps || 25)
+  const v = item?.info ?? null
+  const step = 1 / (v?.fps || 25)
+  const pv = s.preview && item && s.preview.itemId === item.id && s.preview.job.status === 'done' ? s.preview : null
+  const pvResult = pv ? (pv.job.result as PreviewResult) : null
+  const videoUrl = pvResult ? api.fileUrl(pvResult[pv!.mode]) : item?.proxy ? api.fileUrl(item.proxy) : null
+
   return (
-    <div className="remover single">
+    <div className="remover">
+      <QueuePanel onAdd={(p) => void addVideos(p)} onProcessAll={() => void processAll()} />
       <div className="center-pane">
-        <div className="row between">
-          <div className="grow" style={{ overflow: 'hidden' }}>
-            <strong title={v.path}>{v.path.split(/[\\/]/).pop()}</strong>{' '}
-            <span className="muted small">
-              {t('remover.videoInfo', { w: v.width, h: v.height, fps: v.fps.toFixed(2), duration: formatDuration(v.duration), codec: v.codec })}
-            </span>
-          </div>
-          {!jobActive && <MediaDropzone compact onFiles={(p) => void openVideo(p)} multiple={false} />}
-        </div>
-        <Viewer
-          api={api}
-          video={v}
-          time={s.currentTime}
-          regions={s.regions}
-          selectedId={s.selectedId}
-          labels={labels}
-          readOnly={jobActive}
-          onSelect={s.select}
-          onChange={(id, bbox) => s.updateRegion(id, { bbox })}
-          onCreate={(bbox) => s.addRegion(s.regions.find((r) => r.id === s.selectedId)?.kind ?? 'subtitle', bbox)}
-        />
-        <div className="viewer-controls">
-          <span className="muted small mono">{formatDuration(s.currentTime)}</span>
-          <input
-            type="range"
-            aria-label={t('remover.time')}
-            min={0}
-            max={Math.max(0, v.duration - step)}
-            step={step}
-            value={s.currentTime}
-            onChange={(e) => s.setTime(Number(e.target.value))}
-          />
-          <span className="muted small mono">{formatDuration(v.duration)}</span>
-        </div>
-        <p className="muted small">{t('remover.drawHint')}</p>
+        {item?.error && <div className="error-box">{item.error}</div>}
+        {!v && !item?.error && <div className="center-screen muted">{t('remover.probing')}</div>}
+        {v && item && (
+          <>
+            <div className="row between">
+              <div className="grow" style={{ overflow: 'hidden' }}>
+                <strong title={v.path}>{item.name}</strong>{' '}
+                <span className="muted small">
+                  {t('remover.videoInfo', { w: v.width, h: v.height, fps: v.fps.toFixed(2), duration: formatDuration(v.duration), codec: v.codec })}
+                </span>
+              </div>
+            </div>
+            <Viewer
+              api={api}
+              video={v}
+              time={s.currentTime}
+              regions={item.regions}
+              selectedId={s.selectedRegionId}
+              labels={labels}
+              readOnly={jobActive || !!pv}
+              videoUrl={videoUrl}
+              playing={!!pv || playing}
+              loop={!!pv}
+              hideRegions={pv?.mode === 'after'}
+              onPlayTime={pv ? undefined : s.setTime}
+              onEnded={() => setPlaying(false)}
+              onSelect={s.selectRegion}
+              onChange={(id, bbox) => s.updateRegion(id, { bbox, mask: null })}
+              onCreate={(bbox) => s.addRegion(item.regions.find((r) => r.id === s.selectedRegionId)?.kind ?? 'subtitle', bbox)}
+            />
+            {!pv && (
+              <div className="viewer-controls">
+                <span className="muted small mono">{formatDuration(s.currentTime)}</span>
+                <input
+                  type="range"
+                  aria-label={t('remover.time')}
+                  min={0}
+                  max={Math.max(0, v.duration - step)}
+                  step={step}
+                  value={s.currentTime}
+                  onChange={(e) => {
+                    setPlaying(false)
+                    s.setTime(Number(e.target.value))
+                  }}
+                />
+                <span className="muted small mono">{formatDuration(v.duration)}</span>
+              </div>
+            )}
+            <PreviewBar api={api} playing={playing} onTogglePlay={() => setPlaying((p) => !p)} />
+            <p className="muted small">{t('remover.drawHint')}</p>
+            {error && <div className="error-box">{error}</div>}
+          </>
+        )}
       </div>
       <aside className="pane right">
-        <RegionsPanel disabled={jobActive} />
+        <RegionsPanel api={api} disabled={jobActive || !!pv} />
         <JobPanel api={api} />
       </aside>
     </div>

@@ -12,6 +12,12 @@ interface Props {
   labels: Record<string, string> // nhãn hiển thị theo region id
   readOnly?: boolean
   imageUrl?: string | null // ghi đè ảnh frame (vd. xem kết quả "Sau")
+  videoUrl?: string | null // phát bằng <video> (proxy / clip preview) thay cho ảnh frame
+  playing?: boolean
+  loop?: boolean
+  hideRegions?: boolean // ẩn khung vùng (vd. xem "Sau")
+  onPlayTime?: (t: number) => void // thời gian đang phát (chỉ khi playing)
+  onEnded?: () => void
   onSelect: (id: string | null) => void
   onChange: (id: string, bbox: Bbox) => void
   onCreate: (bbox: Bbox) => void
@@ -24,7 +30,8 @@ type Drag =
 
 /** Hiển thị frame tại `time` và cho phép vẽ / di chuyển / đổi kích thước bbox (toạ độ theo độ phân giải gốc). */
 export default function Viewer(props: Props): React.JSX.Element {
-  const { api, video, time, regions, selectedId, labels, readOnly, imageUrl, onSelect, onChange, onCreate } = props
+  const { api, video, time, regions, selectedId, labels, readOnly, imageUrl, videoUrl, playing, loop, hideRegions, onPlayTime, onEnded, onSelect, onChange, onCreate } = props
+  const videoRef = useRef<HTMLVideoElement>(null)
   const boxRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const [container, setContainer] = useState<Size>({ width: 0, height: 0 })
@@ -42,6 +49,7 @@ export default function Viewer(props: Props): React.JSX.Element {
 
   // Tải frame (debounce khi kéo thanh thời gian), huỷ request cũ và revoke object URL cũ.
   useEffect(() => {
+    if (videoUrl) return
     const ac = new AbortController()
     let url: string | null = null
     const timer = setTimeout(() => {
@@ -59,7 +67,18 @@ export default function Viewer(props: Props): React.JSX.Element {
       ac.abort()
       if (url) setTimeout(() => URL.revokeObjectURL(url!), 1000)
     }
-  }, [api, video.path, time])
+  }, [api, video.path, time, videoUrl])
+
+  // Đồng bộ <video> với thanh thời gian khi không phát; phát/dừng theo `playing`.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v || !videoUrl) return
+    if (playing) void v.play().catch(() => {})
+    else {
+      v.pause()
+      if (Math.abs(v.currentTime - time) > 0.03) v.currentTime = time
+    }
+  }, [videoUrl, playing, time])
 
   const stage = fitSize(container, { width: video.width, height: video.height })
   const scale = stage.width ? video.width / stage.width : 1 // px video trên 1 px màn hình
@@ -112,10 +131,28 @@ export default function Viewer(props: Props): React.JSX.Element {
   return (
     <div className="viewer" ref={boxRef}>
       <div className="viewer-stage" ref={stageRef} style={{ width: stage.width, height: stage.height }}>
-        {(imageUrl ?? frame) && <img src={imageUrl ?? frame!} alt="" draggable={false} />}
+        {videoUrl ? (
+          <video
+            ref={videoRef}
+            src={videoUrl}
+            muted
+            loop={loop}
+            playsInline
+            onTimeUpdate={(e) => playing && onPlayTime?.(e.currentTarget.currentTime)}
+            onEnded={onEnded}
+          />
+        ) : (
+          (imageUrl ?? frame) && <img src={imageUrl ?? frame!} alt="" draggable={false} />
+        )}
         <div className="overlay" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}>
-          {regions.map((r) => (
+          {(hideRegions ? [] : regions).map((r) => (
             <div key={r.id} data-region={r.id} className={`rbox ${r.kind}${r.id === selectedId ? ' selected' : ''}`} style={box(r.bbox)}>
+              {r.mask && (
+                <div
+                  className="rmask"
+                  style={{ WebkitMaskImage: `url(data:image/png;base64,${r.mask})`, maskImage: `url(data:image/png;base64,${r.mask})`, maskMode: 'luminance', WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }}
+                />
+              )}
               <span className="label">{labels[r.id] ?? r.id}</span>
               {!readOnly &&
                 r.id === selectedId &&
