@@ -69,7 +69,7 @@ app/resources/runtime-manifest.json   # + ppocr-det
 - `proxy_key(path)`; `make_proxy(info, settings, on_progress, cancel)` → `cache/proxy/<key>.mp4` (đã có thì trả ngay); `cut_clip(src, start, dur, out, settings)`.
 - API: `POST /media/proxy {path}` → job `proxy` (result `{path, width, height}`) hoặc trả ngay nếu có cache (`{"job": null, "result": …}`); `GET /media/file?path=&token=` → FileResponse (Range), 403 nếu ngoài cache_dir, 401 nếu token sai.
 - Test: proxy cao ≤ 540, số frame ≈ gốc, gọi lại dùng cache; cut_clip đúng thời lượng; `/media/file` 206 với Range, 403 ngoài cache, 401 token sai.
-- [ ] → commit `feat(engine): proxy preview, clip cutting and cached file serving`.
+- [x] → commit `feat(engine): proxy preview, clip cutting and cached file serving`.
 
 ### Task 3: OCR detection (ONNX)
 

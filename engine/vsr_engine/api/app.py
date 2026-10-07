@@ -1,10 +1,11 @@
 import asyncio
+import os
 import secrets
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect, status
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
 from vsr_engine import __version__
@@ -13,7 +14,9 @@ from vsr_engine.device import DeviceInfo
 from vsr_engine.errors import EngineError
 from vsr_engine.inpaint.registry import MODEL_FILES, InpainterPool
 from vsr_engine.jobs import JobManager
+from vsr_engine.cache import is_inside_cache
 from vsr_engine.media.probe import probe
+from vsr_engine.media.proxy import make_proxy, proxy_path
 from vsr_engine.media.reader import read_frame_jpeg
 from vsr_engine.pipeline import run_removal
 from vsr_engine.project import RemoveSpec
@@ -83,6 +86,31 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
     @app.get("/media/frame", dependencies=[Depends(auth)])
     def media_frame(path: str, t: float = 0.0):
         return Response(read_frame_jpeg(path, t, settings), media_type="image/jpeg")
+
+    @app.post("/media/proxy", dependencies=[Depends(auth)])
+    def media_proxy(body: PathBody):
+        """Proxy đã có → trả ngay; chưa có → tạo job `proxy` (kết quả qua /jobs/events)."""
+        info = probe(body.path, settings)
+        out = proxy_path(body.path, settings)
+        if out.exists():
+            return {"job": None, "result": {"path": str(out)}}
+
+        def run(_spec, on_progress, cancel):
+            return {"path": str(make_proxy(info, settings, on_progress, cancel))}
+
+        return {"job": jobs().submit({"path": body.path}, kind="proxy", runner=run).to_dict(), "result": None}
+
+    @app.get("/media/file")
+    def media_file(request: Request, path: str, token_q: str | None = Query(None, alias="token")):
+        """Phát file trong cache (proxy/preview) cho thẻ <video>: token qua query hoặc header; hỗ trợ Range."""
+        header_ok = secrets.compare_digest(request.headers.get("authorization", ""), f"Bearer {token}")
+        if not header_ok and not secrets.compare_digest(token_q or "", token):
+            raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid token")
+        if not is_inside_cache(path, settings):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "chỉ phục vụ file trong cache")
+        if not os.path.isfile(path):
+            raise HTTPException(404, "not found")
+        return FileResponse(path)
 
     @app.post("/remover/jobs", status_code=201, dependencies=[Depends(auth)])
     def remover_submit(spec: RemoveSpec):

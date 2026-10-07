@@ -95,3 +95,29 @@ def test_spec_encoder_field(client, sample_video, tmp_path):
     assert client.post("/remover/jobs", json={**base, "encoder": "bogus"}, headers=H).status_code == 422
     r = client.post("/remover/jobs", json={**base, "encoder": "libx264"}, headers=H)
     assert r.status_code == 201 and r.json()["spec"]["encoder"] == "libx264"
+
+
+def _wait_job(client, job_id, timeout=60):
+    end = time.time() + timeout
+    while time.time() < end:
+        j = client.get(f"/jobs/{job_id}", headers=H).json()
+        if j["status"] in ("done", "failed", "cancelled"):
+            return j
+        time.sleep(0.1)
+    raise AssertionError("job timeout")
+
+
+def test_proxy_and_file_serving(client, sample_video, settings):
+    r = client.post("/media/proxy", json={"path": str(sample_video)}, headers=H).json()
+    if r["job"]:
+        j = _wait_job(client, r["job"]["id"])
+        assert j["status"] == "done" and j["kind"] == "proxy"
+        path = j["result"]["path"]
+    else:
+        path = r["result"]["path"]
+    again = client.post("/media/proxy", json={"path": str(sample_video)}, headers=H).json()
+    assert again["job"] is None and again["result"]["path"] == path
+    rr = client.get("/media/file", params={"path": path, "token": TOKEN}, headers={"Range": "bytes=0-99"})
+    assert rr.status_code == 206 and len(rr.content) == 100
+    assert client.get("/media/file", params={"path": path, "token": "bad"}).status_code == 401
+    assert client.get("/media/file", params={"path": str(sample_video), "token": TOKEN}).status_code == 403

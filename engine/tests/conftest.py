@@ -12,6 +12,7 @@ LOGO_BBOX = (240, 190, 60, 30)  # x, y, w, h
 def settings(tmp_path_factory):
     return Settings.load(
         models_dir=tmp_path_factory.mktemp("models"),
+        cache_dir=tmp_path_factory.mktemp("cache"),
         device="cpu",
         encoder="libx264",
         chunk_size=12,

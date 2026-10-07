@@ -1,7 +1,7 @@
 import os
 import shutil
 import sys
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from vsr_engine.errors import EngineError
@@ -35,16 +35,25 @@ def default_models_dir() -> Path:
     return Path.home() / ".subtitle-remover" / "models"
 
 
+def default_cache_dir() -> Path:
+    env = os.environ.get("VSR_CACHE_DIR")
+    if env:
+        return Path(env)
+    return Path.home() / ".subtitle-remover" / "cache"
+
+
 @dataclass(frozen=True)
 class Settings:
     ffmpeg: str
     ffprobe: str
     models_dir: Path
+    cache_dir: Path = field(default_factory=default_cache_dir)  # proxy, preview, file tạm
     device: str = "auto"      # auto | cpu | cuda | mps | dml
     encoder: str = "auto"     # auto | libx264 | h264_videotoolbox | h264_nvenc
     chunk_size: int = 50      # số frame tối đa mỗi lần inpaint
     overlap: int = 10         # context frames từ chunk trước
     dilate_px: int = 4
+    ocr_step_seconds: float = 0.2  # subtitle auto: lấy mẫu OCR mỗi bấy nhiêu giây
 
     @classmethod
     def load(cls, **overrides) -> "Settings":
