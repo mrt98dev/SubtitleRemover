@@ -94,8 +94,8 @@ Pack layout: `<packId>/python/...` (python-build-standalone đã cài deps vào 
 
 Scripts: `dev`, `build` (`electron-vite build`), `typecheck` (`tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json`), `lint`, `test` (`vitest run`), `dist:mac`, `dist:mac:dir`, `dist:win`.
 
-- [ ] **Step 1:** `pnpm install`; `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass.
-- [ ] **Step 2:** commit `chore(app): scaffold electron-vite + react + ts`.
+- [x] **Step 1:** `pnpm install`; `pnpm typecheck && pnpm lint && pnpm test && pnpm build` pass.
+- [x] **Step 2:** commit `chore(app): scaffold electron-vite + react + ts`.
 
 ### Task 4: Settings dùng chung + mẫu tên file output
 

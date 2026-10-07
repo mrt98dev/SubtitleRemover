@@ -9,3 +9,6 @@ dist/
 build/
 node_modules/
 .DS_Store
+app/out/
+app/resources/bin/
+*.tsbuildinfo
