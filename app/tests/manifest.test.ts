@@ -9,7 +9,7 @@ import bundled from '../resources/runtime-manifest.json'
 describe('manifest', () => {
   it('bundled manifest is valid and has required models', () => {
     const m = parseManifest(bundled)
-    expect(Object.entries(m.models).filter(([, x]) => x.required).map(([k]) => k).sort()).toEqual(['lama', 'ppocr-det', 'sttn'])
+    expect(Object.entries(m.models).filter(([, x]) => x.required).map(([k]) => k).sort()).toEqual(['lama', 'ppocr-det', 'propainter', 'sttn'])
   })
   it('rejects invalid manifests', () => {
     expect(() => parseManifest({ schema: 2 })).toThrow()

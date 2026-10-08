@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDuration } from '@shared/format'
-import type { Quality } from '@shared/types'
+import type { Algorithm } from '@shared/types'
 import { useApp } from '../../appStore'
 import type { ApiClient } from '../../shared/apiClient'
 import { buildSpec, isActive } from './model'
 import { selectedItem, useRemover } from './store'
 
-const QUALITIES: { id: Quality; enabled: boolean }[] = [
-  { id: 'fast', enabled: true },
-  { id: 'balanced', enabled: true },
-  { id: 'high', enabled: true }
+const ALGORITHMS: { id: Algorithm; enabled: boolean }[] = [
+  { id: 'sttn', enabled: true },
+  { id: 'lama', enabled: true },
+  { id: 'propainter', enabled: true },
+  { id: 'opencv', enabled: true }
 ]
 
 export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element {
@@ -18,9 +19,9 @@ export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element
   const settings = useApp((s) => s.settings)!
   const store = useRemover()
   const item = selectedItem(store)
-  const { setQuality, setItemJob } = store
+  const { setAlgorithm, setItemJob } = store
   const regions = item?.regions ?? []
-  const quality = item?.quality ?? 'balanced'
+  const algorithm = item?.algorithm ?? 'sttn'
   const job = item?.job ?? null
   const [error, setError] = useState<string | null>(null)
   const active = isActive(job)
@@ -39,14 +40,14 @@ export default function JobPanel({ api }: { api: ApiClient }): React.JSX.Element
   return (
     <>
       <div className="pane-section">
-        <h3>{t('quality.title')}</h3>
-        {QUALITIES.map((q) => (
+        <h3>{t('algorithm.title')}</h3>
+        {ALGORITHMS.map((q) => (
           <label key={q.id} className={`quality-option${q.enabled ? '' : ' disabled'}`}>
-            <input type="radio" name="quality" checked={quality === q.id} disabled={!q.enabled || active} onChange={() => setQuality(q.id)} />
+            <input type="radio" name="algorithm" checked={algorithm === q.id} disabled={!q.enabled || active} onChange={() => setAlgorithm(q.id)} />
             <span>
-              {t(`quality.${q.id}`)}
+              {t(`algorithm.${q.id}`)}
               <br />
-              <span className="muted small">{t(`quality.${q.id}Hint`)}</span>
+              <span className="muted small">{t(`algorithm.${q.id}Hint`)}</span>
             </span>
           </label>
         ))}

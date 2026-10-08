@@ -1,6 +1,11 @@
 {
-  "app": { "name": "SubtitleRemover" },
-  "tools": { "remover": "Xoá sub/logo", "settings": "Cài đặt" },
+  "app": {
+    "name": "SubtitleRemover"
+  },
+  "tools": {
+    "remover": "Xoá sub/logo",
+    "settings": "Cài đặt"
+  },
   "common": {
     "cancel": "Huỷ",
     "retry": "Thử lại",
@@ -66,12 +71,16 @@
   "preview": {
     "button": "Preview 5s",
     "running": "Đang tạo preview…",
-    "before": "Trước",
-    "after": "Sau",
+    "split": "Trượt chia đôi",
+    "side-by-side": "Song song",
     "close": "Đóng preview",
     "failed": "Preview thất bại"
   },
-  "update": {"ready": "Đã có bản {{version}}.", "downloading": "Đang tải bản cập nhật {{version}}…", "restart": "Khởi động lại để cập nhật"},
+  "update": {
+    "ready": "Đã có bản {{version}}.",
+    "downloading": "Đang tải bản cập nhật {{version}}…",
+    "restart": "Khởi động lại để cập nhật"
+  },
   "remover": {
     "dropTitle": "Kéo-thả video vào đây",
     "dropHint": "hoặc",
@@ -88,7 +97,11 @@
     "empty": "Chưa có vùng nào. Thêm vùng Phụ đề hoặc Logo.",
     "addSubtitle": "+ Phụ đề",
     "addLogo": "+ Logo",
-    "kinds": { "subtitle": "Phụ đề", "static_logo": "Logo tĩnh", "moving_watermark": "Watermark động" },
+    "kinds": {
+      "subtitle": "Phụ đề",
+      "static_logo": "Logo tĩnh",
+      "moving_watermark": "Watermark động"
+    },
     "properties": "Thuộc tính",
     "kind": "Loại",
     "position": "Vị trí (x, y, rộng, cao)",
@@ -100,15 +113,6 @@
     "unrefine": "Bỏ tinh chỉnh",
     "refined": "Đã tinh chỉnh mask logo",
     "refineFailed": "Không tách được logo khỏi nền, giữ nguyên vùng."
-  },
-  "quality": {
-    "title": "Chất lượng",
-    "fast": "Nhanh",
-    "balanced": "Cân bằng",
-    "high": "Chất lượng cao",
-    "fastHint": "STTN cho phụ đề, OpenCV cho logo",
-    "balancedHint": "STTN cho phụ đề, LAMA cho logo (mặc định)",
-    "highHint": "ProPainter — có ở bản sau"
   },
   "job": {
     "process": "Xử lý",
@@ -136,7 +140,11 @@
       "h264_nvenc": "NVENC (NVIDIA)"
     },
     "device": "Thiết bị xử lý",
-    "devices": { "auto": "Tự động", "gpu": "GPU", "cpu": "CPU" },
+    "devices": {
+      "auto": "Tự động",
+      "gpu": "GPU",
+      "cpu": "CPU"
+    },
     "language": "Ngôn ngữ",
     "autoUpdate": "Tự động cập nhật app",
     "checkUpdate": "Kiểm tra cập nhật",
@@ -147,5 +155,17 @@
     "restartEngine": "Khởi động lại engine",
     "logs": "Log",
     "exportReport": "Xuất báo cáo lỗi"
+  },
+  "applyHint": "Sao chép vùng chọn và thuật toán sang tất cả video khác (được scale theo độ phân giải)",
+  "algorithm": {
+    "title": "Thuật toán",
+    "sttn": "STTN Smart Erase",
+    "lama": "LAMA",
+    "propainter": "ProPainter",
+    "opencv": "OpenCV",
+    "sttnHint": "Tốt nhất cho video người thật, tốc độ nhanh",
+    "lamaHint": "Tốt cho video hoạt hình, tốc độ vừa phải",
+    "propainterHint": "Chất lượng cao nhất cho cảnh chuyển động, tốc độ chậm",
+    "opencvHint": "Cực nhanh, chỉ xoá text không vẽ bù thông minh"
   }
 }

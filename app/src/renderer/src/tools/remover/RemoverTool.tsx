@@ -92,7 +92,9 @@ export default function RemoverTool(): React.JSX.Element | null {
   const step = 1 / (v?.fps || 25)
   const pv = s.preview && item && s.preview.itemId === item.id && s.preview.job.status === 'done' ? s.preview : null
   const pvResult = pv ? (pv.job.result as PreviewResult) : null
-  const videoUrl = pvResult ? api.fileUrl(pvResult[pv!.mode]) : item?.proxy ? api.fileUrl(item.proxy) : null
+  const videoUrl = pvResult ? api.fileUrl(pvResult.before) : item?.proxy ? api.fileUrl(item.proxy) : null
+  const compareVideoUrl = pvResult ? api.fileUrl(pvResult.after) : null
+  const compareLayout = pv ? pv.layout : null
 
   return (
     <div className="remover">
@@ -119,6 +121,8 @@ export default function RemoverTool(): React.JSX.Element | null {
               labels={labels}
               readOnly={jobActive || !!pv}
               videoUrl={videoUrl}
+              compareVideoUrl={compareVideoUrl}
+              compareLayout={compareLayout}
               playing={!!pv || playing}
               loop={!!pv}
               hideRegions={pv?.mode === 'after'}
@@ -127,6 +131,7 @@ export default function RemoverTool(): React.JSX.Element | null {
               onSelect={s.selectRegion}
               onChange={(id, bbox) => s.updateRegion(id, { bbox, mask: null })}
               onCreate={(bbox) => s.addRegion(item.regions.find((r) => r.id === s.selectedRegionId)?.kind ?? 'subtitle', bbox)}
+              onDelete={(id) => s.removeRegion(id)}
               brushMode={brushMode}
             />
             {!pv && (

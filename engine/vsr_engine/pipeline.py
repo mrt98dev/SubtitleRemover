@@ -7,7 +7,7 @@ from pathlib import Path
 from vsr_engine.config import Settings
 from vsr_engine.detect.subtitles import SubtitleTrack, detect_text_boxes
 from vsr_engine.errors import Cancelled, DiskFull, ModelMissing, OutOfMemory
-from vsr_engine.inpaint.registry import InpainterPool, inpainter_name
+from vsr_engine.inpaint.registry import InpainterPool
 from vsr_engine.masks import active_regions, build_mask
 from vsr_engine.media.probe import VideoInfo, probe
 from vsr_engine.media.reader import read_frames
@@ -64,7 +64,7 @@ def run_removal(
     info = probe(spec.source, settings)
     _check_disk(spec, info)
     by_id = {r.id: r for r in spec.regions}
-    names = {inpainter_name(spec.quality, r.kind) for r in spec.regions}
+    names = {spec.algorithm}
     missing = pool.missing_models(names)
     if missing:
         raise ModelMissing(f"Thiếu model: {', '.join(missing)}. Chạy scripts/fetch_models.py")
@@ -110,11 +110,13 @@ def run_removal(
                                 closest = min(r.track, key=lambda x: abs(x["t"] - t))
                                 r_boxes.append(closest["bbox"])
                             boxes[r.id] = r_boxes
-                    frames = _inpaint_segment(seg.context, frames, regions, spec.quality, inpainters, info, settings, boxes)
+                    frames = _inpaint_segment(seg.context, frames, regions, spec.algorithm, inpainters, info, settings, boxes)
                 for f in frames:
                     writer.write(f)
                 done += len(frames)
-                report(share + (1 - share) * done / max(total, 1))
+                p = share + (1 - share) * done / max(total, 1)
+                print(f"Xử lý xong {done}/{total} frames ({p * 100:.1f}%)...", flush=True)
+                report(p)
     except RuntimeError as e:
         if _is_oom(e):
             raise OutOfMemory("Hết bộ nhớ GPU/RAM khi xử lý. Hãy chuyển chế độ \"Nhanh\", đóng bớt ứng dụng, "
@@ -122,11 +124,11 @@ def run_removal(
         raise
 
 
-def _inpaint_segment(context, frames, regions, quality, inpainters, info, settings, boxes=None):
+def _inpaint_segment(context, frames, regions, algorithm, inpainters, info, settings, boxes=None):
     """Gom Region theo inpainter, mỗi nhóm một mask; context chỉ để tham chiếu, bị cắt khỏi kết quả."""
     groups: dict[str, list] = {}
     for r in regions:
-        groups.setdefault(inpainter_name(quality, r.kind), []).append(r)
+        groups.setdefault(algorithm, []).append(r)
     n_ctx = len(context)
     seq = list(context) + list(frames)
     for name, rs in groups.items():

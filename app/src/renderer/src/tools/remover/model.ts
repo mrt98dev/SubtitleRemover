@@ -1,5 +1,5 @@
 import { outputPath } from '@shared/outputName'
-import type { AppSettings, Job, Quality, Region, RegionKind, RemoveSpec, VideoInfo } from '@shared/types'
+import type { AppSettings, Job, Algorithm, Region, RegionKind, RemoveSpec, VideoInfo } from '@shared/types'
 import { defaultLogoBox, scaleBbox, suggestSubtitleBox } from '../../shared/geometry'
 
 export interface QueueItem {
@@ -9,7 +9,7 @@ export interface QueueItem {
   info: VideoInfo | null // null khi đang probe
   error: string | null
   regions: Region[]
-  quality: Quality
+  algorithm: Algorithm
   job: Job | null // job xoá gần nhất
   proxy: string | null // đường dẫn proxy trong cache engine
   proxyJobId: string | null
@@ -30,7 +30,7 @@ export function newRegion(kind: RegionKind, video: VideoInfo, regions: Region[])
 
 let seq = 0
 export function makeItem(path: string): QueueItem {
-  return { id: `v${++seq}-${Date.now().toString(36)}`, path, name: baseName(path), info: null, error: null, regions: [], quality: 'balanced', job: null, proxy: null, proxyJobId: null }
+  return { id: `v${++seq}-${Date.now().toString(36)}`, path, name: baseName(path), info: null, error: null, regions: [], algorithm: 'sttn', job: null, proxy: null, proxyJobId: null }
 }
 
 /** Thêm file vào hàng đợi, bỏ file đã có. */
@@ -54,7 +54,7 @@ export function applyRegionsToAll(items: QueueItem[], sourceId: string): QueueIt
   const src = items.find((i) => i.id === sourceId)
   if (!src?.info) return items
   return items.map((it) =>
-    it.id === src.id || !it.info || isActive(it.job) ? it : { ...it, regions: scaleRegions(src.regions, src.info!, it.info), quality: src.quality }
+    it.id === src.id || !it.info || isActive(it.job) ? it : { ...it, regions: scaleRegions(src.regions, src.info!, it.info), algorithm: src.algorithm }
   )
 }
 
@@ -63,7 +63,7 @@ export function buildSpec(item: QueueItem, settings: Pick<AppSettings, 'outputDi
   return {
     source: item.path,
     output: outputPath(item.path, settings),
-    quality: item.quality,
+    algorithm: item.algorithm,
     encoder: settings.encoder,
     regions: item.regions.map((r) => ({
       id: r.id,

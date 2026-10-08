@@ -20,7 +20,7 @@ def _cmd_remove(args) -> int:
             Region(id=f"r{i}", kind=args.kind, bbox=tuple(int(v) for v in b.split(",")))
             for i, b in enumerate(args.bbox)
         ]
-        spec = RemoveSpec(source=args.input, output=args.output, quality=args.quality, regions=regions)
+        spec = RemoveSpec(source=args.input, output=args.output, algorithm=args.algorithm, regions=regions)
         pool = InpainterPool(settings, select_device(settings.device))
 
         def progress(done: int, total: int) -> None:
@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("-o", "--output", required=True)
     r.add_argument("--bbox", action="append", required=True, help="x,y,w,h (lặp lại cho nhiều vùng)")
     r.add_argument("--kind", default="subtitle", choices=["subtitle", "static_logo"])
-    r.add_argument("--quality", default="balanced", choices=["fast", "balanced"])
+    r.add_argument("--algorithm", default="sttn", choices=["sttn", "lama", "propainter", "opencv"])
     r.add_argument("--device", default="auto")
     r.set_defaults(func=_cmd_remove)
 

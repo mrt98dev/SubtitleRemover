@@ -1,11 +1,11 @@
 import { create } from 'zustand'
-import type { Bbox, Job, JobEvent, PreviewResult, Quality, Region, RegionKind, VideoInfo } from '@shared/types'
+import type { Bbox, Job, JobEvent, PreviewResult, Algorithm, Region, RegionKind, VideoInfo } from '@shared/types'
 import { addPaths, applyRegionsToAll, newRegion, type QueueItem } from './model'
 
 export interface PreviewState {
   itemId: string
   job: Job<PreviewResult>
-  mode: 'before' | 'after'
+  layout: 'split' | 'side-by-side'
 }
 
 interface RemoverState {
@@ -14,6 +14,7 @@ interface RemoverState {
   selectedRegionId: string | null
   currentTime: number
   preview: PreviewState | null
+  jobCache: Record<string, Job>
   addFiles: (paths: string[]) => QueueItem[]
   setItemInfo: (id: string, info: VideoInfo | null, error?: string | null) => void
   removeItem: (id: string) => void
@@ -22,7 +23,7 @@ interface RemoverState {
   updateRegion: (id: string, patch: Partial<Region>) => void
   removeRegion: (id: string) => void
   selectRegion: (id: string | null) => void
-  setQuality: (q: Quality) => void
+  setAlgorithm: (q: Algorithm) => void
   setTime: (t: number) => void
   setItemJob: (itemId: string, job: Job | null) => void
   setProxy: (itemId: string, path: string | null, jobId?: string | null) => void
@@ -51,6 +52,7 @@ export const useRemover = create<RemoverState>((set, get) => {
     selectedRegionId: null,
     currentTime: 0,
     preview: null,
+    jobCache: {},
     addFiles: (paths) => {
       const { items, added } = addPaths(get().items, paths)
       set({ items, ...(added.length && !get().selectedItemId ? { selectedItemId: added[0].id, currentTime: 0 } : {}) })
@@ -77,7 +79,7 @@ export const useRemover = create<RemoverState>((set, get) => {
       if (get().selectedRegionId === id) set({ selectedRegionId: selectedItem(get())?.regions.at(-1)?.id ?? null })
     },
     selectRegion: (selectedRegionId) => set({ selectedRegionId }),
-    setQuality: (quality) => editSelected((x) => ({ ...x, quality })),
+    setAlgorithm: (algorithm) => editSelected((x) => ({ ...x, algorithm })),
     setTime: (currentTime) => set({ currentTime }),
     setItemJob: (itemId, job) => set({ items: patchItem(get().items, itemId, (it) => ({ ...it, job })) }),
     setProxy: (itemId, proxy, proxyJobId = null) => set({ items: patchItem(get().items, itemId, (it) => ({ ...it, proxy, proxyJobId })) }),
@@ -85,10 +87,17 @@ export const useRemover = create<RemoverState>((set, get) => {
       const id = get().selectedItemId
       if (id) set({ items: applyRegionsToAll(get().items, id) })
     },
-    setPreview: (preview) => set({ preview }),
+    setPreview: (preview) => {
+      const cache = get().jobCache
+      if (preview && cache[preview.job.id] && (cache[preview.job.id].status === 'done' || cache[preview.job.id].status === 'failed')) {
+        preview.job = cache[preview.job.id] as Job<PreviewResult>
+      }
+      set({ preview })
+    },
     applyJobEvent: (e) => {
       const j = e.job
-      const { items, preview } = get()
+      const { items, preview, jobCache } = get()
+      set({ jobCache: { ...jobCache, [j.id]: j } })
       if (preview && preview.job.id === j.id) set({ preview: { ...preview, job: j as Job<PreviewResult> } })
       if (j.kind === 'proxy') {
         const it = items.find((i) => i.proxyJobId === j.id)

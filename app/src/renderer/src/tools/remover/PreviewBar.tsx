@@ -5,7 +5,6 @@ import type { ApiClient } from '../../shared/apiClient'
 import { buildSpec, isActive } from './model'
 import { selectedItem, useRemover } from './store'
 
-/** Phát/dừng proxy + Preview 5s với nút Trước/Sau. */
 export default function PreviewBar({ api, playing, onTogglePlay }: { api: ApiClient; playing: boolean; onTogglePlay: () => void }): React.JSX.Element {
   const { t } = useTranslation()
   const settings = useApp((s) => s.settings)!
@@ -21,7 +20,7 @@ export default function PreviewBar({ api, playing, onTogglePlay }: { api: ApiCli
     setError(null)
     try {
       const job = await api.preview(buildSpec(item, settings), store.currentTime)
-      setPreview({ itemId: item.id, job, mode: 'after' })
+      setPreview({ itemId: item.id, job, layout: 'split' })
     } catch (e) {
       setError((e as Error).message)
     }
@@ -32,14 +31,14 @@ export default function PreviewBar({ api, playing, onTogglePlay }: { api: ApiCli
     <div className="preview-bar">
       {item?.proxy && !mine && <button onClick={onTogglePlay}>{playing ? '⏸' : '▶'}</button>}
       <button disabled={!item?.regions.length || running || isActive(item?.job ?? null)} onClick={() => void start()}>
-        {running ? t('preview.running') : t('preview.button')}
+        {running ? `${t('preview.running')} ${Math.round((mine.job.progress || 0) * 100)}%` : t('preview.button')}
       </button>
       {mine?.job.status === 'done' && (
         <>
           <span className="seg">
-            {(['before', 'after'] as const).map((m) => (
-              <button key={m} className={mine.mode === m ? 'active' : ''} onClick={() => setPreview({ ...mine, mode: m })}>
-                {t(`preview.${m}`)}
+            {(['split', 'side-by-side'] as const).map((l) => (
+              <button key={l} className={mine.layout === l ? 'active' : ''} onClick={() => setPreview({ ...mine, layout: l })}>
+                {t(`preview.${l}`)}
               </button>
             ))}
           </span>

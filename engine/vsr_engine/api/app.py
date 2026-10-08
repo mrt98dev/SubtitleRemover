@@ -29,6 +29,12 @@ class PathBody(BaseModel):
 
 
 def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
+    if device.kind == "mps":
+        try:
+            import torch
+            torch.zeros(1).to("mps")
+        except Exception:
+            pass
     pool = InpainterPool(settings, device)
     subscribers: set[asyncio.Queue] = set()
     state: dict = {}

@@ -5,11 +5,6 @@ from vsr_engine.device import DeviceInfo
 from vsr_engine.errors import ModelMissing
 from vsr_engine.inpaint.base import Inpainter
 
-_BY_QUALITY = {
-    "fast": {"subtitle": "sttn", "static_logo": "opencv", "moving_watermark": "opencv"},
-    "balanced": {"subtitle": "sttn", "static_logo": "lama", "moving_watermark": "lama"},
-    "high": {"subtitle": "propainter", "static_logo": "propainter", "moving_watermark": "propainter"},
-}
 
 MODEL_FILES = {
     "sttn": Path("sttn-det") / "sttn.pth",
@@ -18,9 +13,6 @@ MODEL_FILES = {
     "propainter": Path("propainter") / "propainter.pth",
 }
 
-
-def inpainter_name(quality: str, kind: str) -> str:
-    return _BY_QUALITY[quality][kind]
 
 
 class InpainterPool:
@@ -56,21 +48,26 @@ class InpainterPool:
         if name == "opencv":
             from vsr_engine.inpaint.opencv import OpenCVInpainter
 
+            print("[INFO] Khởi tạo OpenCV inpainter trên thiết bị: CPU")
             return OpenCVInpainter()
         if self.missing_models({name}):
             raise ModelMissing(f"Thiếu model '{name}' tại {self.model_path(name)}")
         if name == "sttn":
             from vsr_engine.inpaint.sttn import SttnInpainter
 
-            return SttnInpainter(self.model_path(name), self.device.torch_device)
+            dev = self.device.torch_device
+            print(f"[INFO] Khởi tạo STTN inpainter trên thiết bị: {dev} (GPU nếu có)")
+            return SttnInpainter(self.model_path(name), dev)
         if name == "lama":
             from vsr_engine.inpaint.lama import LamaInpainter
 
             # Upstream: LAMA (torch.jit) chỉ chạy CUDA/MPS, DirectML dùng CPU.
             dev = self.device.torch_device if self.device.kind in ("cuda", "mps") else "cpu"
+            print(f"[INFO] Khởi tạo LAMA inpainter trên thiết bị: {dev}")
             return LamaInpainter(self.model_path(name), dev)
         if name == "propainter":
             from vsr_engine.inpaint.propainter import ProPainterInpainter
             dev = self.device.torch_device if self.device.kind in ("cuda", "mps") else "cpu"
+            print(f"[INFO] Khởi tạo ProPainter inpainter trên thiết bị: {dev}")
             return ProPainterInpainter(self.model_path(name), dev)
         raise ValueError(f"Inpainter không xác định: {name}")

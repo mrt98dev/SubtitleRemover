@@ -33,16 +33,23 @@ def run_preview(req: PreviewRequest, settings: Settings, pool: InpainterPool, on
     out_dir = cache_subdir(settings, "preview") / uuid.uuid4().hex[:12]
     out_dir.mkdir(parents=True)
     _prune_previews(settings)
+    print(f"Cắt đoạn clip preview từ {start:.2f}s đến {end:.2f}s...", flush=True)
     before = cut_clip(req.spec.source, start, dur, out_dir / "before.mp4", settings)
+    print("Bắt đầu thực hiện xoá vùng trên clip preview...", flush=True)
     after = out_dir / "after.mp4"
     regions = []
     for r in req.spec.regions:
         if r.time_range is None:
+            if r.track is not None:
+                r = r.model_copy(update={"track": [{**step, "t": step["t"] - start} for step in r.track]})
             regions.append(r)
             continue
         a, b = max(r.time_range[0], start) - start, min(r.time_range[1], end) - start
         if b > a:
-            regions.append(r.model_copy(update={"time_range": (a, b)}))
+            update = {"time_range": (a, b)}
+            if r.track is not None:
+                update["track"] = [{**step, "t": step["t"] - start} for step in r.track]
+            regions.append(r.model_copy(update=update))
     if regions:
         spec = req.spec.model_copy(update={"source": str(before), "output": str(after), "regions": regions})
         run_removal(spec, settings, pool, on_progress=on_progress, cancel=cancel, detector=detector)

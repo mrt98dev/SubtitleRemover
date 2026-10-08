@@ -1,7 +1,7 @@
 // Kiểu dữ liệu dùng chung giữa main, preload và renderer (khớp với API của vsr_engine).
 
 export type RegionKind = 'subtitle' | 'static_logo' | 'moving_watermark'
-export type Quality = 'fast' | 'balanced' | 'high'
+export type Algorithm = 'sttn' | 'lama' | 'propainter' | 'opencv'
 export type Encoder = 'auto' | 'libx264' | 'h264_videotoolbox' | 'h264_nvenc'
 export type Bbox = [number, number, number, number] // x, y, w, h theo độ phân giải gốc
 
@@ -32,7 +32,7 @@ export interface Region {
 export interface RemoveSpec {
   source: string
   output: string
-  quality: Quality
+  algorithm: Algorithm
   encoder: Encoder
   regions: Region[]
 }

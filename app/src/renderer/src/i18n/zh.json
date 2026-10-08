@@ -1,6 +1,11 @@
 {
-  "app": { "name": "SubtitleRemover" },
-  "tools": { "remover": "去字幕/水印", "settings": "设置" },
+  "app": {
+    "name": "SubtitleRemover"
+  },
+  "tools": {
+    "remover": "去字幕/水印",
+    "settings": "设置"
+  },
   "common": {
     "cancel": "取消",
     "retry": "重试",
@@ -66,12 +71,16 @@
   "preview": {
     "button": "预览 5 秒",
     "running": "正在生成预览…",
-    "before": "处理前",
-    "after": "处理后",
+    "split": "拖动对比",
+    "side-by-side": "左右对比",
     "close": "关闭预览",
     "failed": "预览失败"
   },
-  "update": {"ready": "版本 {{version}} 已就绪。", "downloading": "正在下载更新 {{version}}…", "restart": "重启以更新"},
+  "update": {
+    "ready": "版本 {{version}} 已就绪。",
+    "downloading": "正在下载更新 {{version}}…",
+    "restart": "重启以更新"
+  },
   "remover": {
     "dropTitle": "将视频拖到这里",
     "dropHint": "或",
@@ -88,7 +97,11 @@
     "empty": "还没有区域。请添加字幕或水印区域。",
     "addSubtitle": "+ 字幕",
     "addLogo": "+ 水印",
-    "kinds": { "subtitle": "字幕", "static_logo": "静态水印", "moving_watermark": "动态水印" },
+    "kinds": {
+      "subtitle": "字幕",
+      "static_logo": "静态水印",
+      "moving_watermark": "动态水印"
+    },
     "properties": "属性",
     "kind": "类型",
     "position": "位置（x, y, 宽, 高）",
@@ -100,15 +113,6 @@
     "unrefine": "取消精修",
     "refined": "已精修 Logo 蒙版",
     "refineFailed": "无法从背景中分离 Logo，保留原区域。"
-  },
-  "quality": {
-    "title": "质量",
-    "fast": "快速",
-    "balanced": "均衡",
-    "high": "高质量",
-    "fastHint": "字幕用 STTN，水印用 OpenCV",
-    "balancedHint": "字幕用 STTN，水印用 LAMA（默认）",
-    "highHint": "ProPainter — 后续版本提供"
   },
   "job": {
     "process": "开始处理",
@@ -136,7 +140,11 @@
       "h264_nvenc": "NVENC（NVIDIA）"
     },
     "device": "处理设备",
-    "devices": { "auto": "自动", "gpu": "GPU", "cpu": "CPU" },
+    "devices": {
+      "auto": "自动",
+      "gpu": "GPU",
+      "cpu": "CPU"
+    },
     "language": "语言",
     "autoUpdate": "自动更新应用",
     "checkUpdate": "检查更新",
@@ -147,5 +155,17 @@
     "restartEngine": "重启引擎",
     "logs": "日志",
     "exportReport": "导出错误报告"
+  },
+  "applyHint": "将区域和算法复制到所有其他视频（按分辨率缩放）",
+  "algorithm": {
+    "title": "算法",
+    "sttn": "STTN Smart Erase",
+    "lama": "LAMA",
+    "propainter": "ProPainter",
+    "opencv": "OpenCV",
+    "sttnHint": "适合真人视频，速度快",
+    "lamaHint": "适合动漫视频，中等速度",
+    "propainterHint": "剧烈运动视频效果最好，速度慢",
+    "opencvHint": "极速模式，仅擦除文字不进行智能填充"
   }
 }

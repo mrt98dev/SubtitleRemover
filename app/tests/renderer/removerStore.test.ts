@@ -51,11 +51,11 @@ describe('remover queue store', () => {
     const { b } = setup()
     const s = useRemover.getState()
     s.addRegion('static_logo', [960, 540, 192, 108])
-    s.setQuality('fast')
+    s.setAlgorithm('sttn')
     s.applyRegionsToAll()
     const other = useRemover.getState().items.find((i) => i.id === b.id)!
     expect(other.regions).toEqual([expect.objectContaining({ id: 'r1', bbox: [640, 360, 128, 72] })])
-    expect(other.quality).toBe('fast')
+    expect(other.algorithm).toBe('sttn')
   })
 
   it('does not overwrite regions of running items', () => {
@@ -71,8 +71,8 @@ describe('remover queue store', () => {
     const st = useRemover.getState()
     const ia = st.items.find((i) => i.id === a.id)!
     const spec = buildSpec(ia, settings)
-    expect(spec).toMatchObject({ source: '/v/a.mp4', output: '/out/a_clean.mp4', encoder: 'libx264', quality: 'balanced' })
-    expect(spec.regions[0]).toEqual({ id: 'r1', kind: 'static_logo', bbox: [1, 2, 30, 40], time_range: null, detect: 'fixed', mask: null })
+    expect(spec).toMatchObject({ source: '/v/a.mp4', output: '/out/a_clean.mp4', encoder: 'libx264', algorithm: 'sttn' })
+    expect(spec.regions[0]).toEqual({ id: 'r1', kind: 'static_logo', bbox: [1, 2, 30, 40], time_range: null, detect: 'fixed', mask: null, maskEdits: null, track: null })
     expect(st.items.filter(isPending).map((i) => i.id)).toEqual([a.id])
     const twice = uniqueOutputs([spec, { ...spec, source: '/z/a.mp4' }])
     expect(twice.map((s) => s.output)).toEqual(['/out/a_clean.mp4', '/out/a_clean_2.mp4'])

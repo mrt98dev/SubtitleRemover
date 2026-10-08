@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 RegionKind = Literal["subtitle", "static_logo", "moving_watermark"]
-Quality = Literal["fast", "balanced", "high"]
+Algorithm = Literal["sttn", "lama", "propainter", "opencv"]
 Encoder = Literal["auto", "libx264", "h264_videotoolbox", "h264_nvenc"]
 
 
@@ -29,7 +29,7 @@ class Region(BaseModel):
 class RemoveSpec(BaseModel):
     source: str
     output: str
-    quality: Quality = "balanced"
+    algorithm: Algorithm = "sttn"
     encoder: Encoder = "auto"
     regions: list[Region] = Field(min_length=1)
 

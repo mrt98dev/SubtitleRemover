@@ -1,6 +1,11 @@
 {
-  "app": { "name": "SubtitleRemover" },
-  "tools": { "remover": "Remove sub/logo", "settings": "Settings" },
+  "app": {
+    "name": "SubtitleRemover"
+  },
+  "tools": {
+    "remover": "Remove sub/logo",
+    "settings": "Settings"
+  },
   "common": {
     "cancel": "Cancel",
     "retry": "Retry",
@@ -66,12 +71,16 @@
   "preview": {
     "button": "Preview 5s",
     "running": "Creating preview…",
-    "before": "Before",
-    "after": "After",
+    "split": "Split Slider",
+    "side-by-side": "Side-by-side",
     "close": "Close preview",
     "failed": "Preview failed"
   },
-  "update": {"ready": "Version {{version}} is ready.", "downloading": "Downloading update {{version}}…", "restart": "Restart to update"},
+  "update": {
+    "ready": "Version {{version}} is ready.",
+    "downloading": "Downloading update {{version}}…",
+    "restart": "Restart to update"
+  },
   "remover": {
     "dropTitle": "Drop videos here",
     "dropHint": "or",
@@ -88,7 +97,11 @@
     "empty": "No regions yet. Add a Subtitle or Logo region.",
     "addSubtitle": "+ Subtitle",
     "addLogo": "+ Logo",
-    "kinds": { "subtitle": "Subtitle", "static_logo": "Static logo", "moving_watermark": "Moving watermark" },
+    "kinds": {
+      "subtitle": "Subtitle",
+      "static_logo": "Static logo",
+      "moving_watermark": "Moving watermark"
+    },
     "properties": "Properties",
     "kind": "Type",
     "position": "Position (x, y, width, height)",
@@ -100,15 +113,6 @@
     "unrefine": "Remove refinement",
     "refined": "Logo mask refined",
     "refineFailed": "Could not separate the logo from the background; keeping the box."
-  },
-  "quality": {
-    "title": "Quality",
-    "fast": "Fast",
-    "balanced": "Balanced",
-    "high": "High quality",
-    "fastHint": "STTN for subtitles, OpenCV for logos",
-    "balancedHint": "STTN for subtitles, LAMA for logos (default)",
-    "highHint": "ProPainter — coming in a later version"
   },
   "job": {
     "process": "Process",
@@ -136,7 +140,11 @@
       "h264_nvenc": "NVENC (NVIDIA)"
     },
     "device": "Processing device",
-    "devices": { "auto": "Auto", "gpu": "GPU", "cpu": "CPU" },
+    "devices": {
+      "auto": "Auto",
+      "gpu": "GPU",
+      "cpu": "CPU"
+    },
     "language": "Language",
     "autoUpdate": "Update the app automatically",
     "checkUpdate": "Check for updates",
@@ -147,5 +155,17 @@
     "restartEngine": "Restart engine",
     "logs": "Logs",
     "exportReport": "Export error report"
+  },
+  "applyHint": "Copy regions and algorithm to all other videos (scaled to resolution)",
+  "algorithm": {
+    "title": "Algorithm",
+    "sttn": "STTN",
+    "lama": "LAMA",
+    "propainter": "ProPainter",
+    "opencv": "OpenCV",
+    "sttnHint": "Best for real-person videos, fast smart inpainting",
+    "lamaHint": "Good for animation videos, moderate speed",
+    "propainterHint": "Best for motion-heavy videos, slow speed",
+    "opencvHint": "Extremely fast, removes text only without smart inpainting"
   }
 }
