@@ -202,4 +202,7 @@ def create_app(settings: Settings, token: str, device: DeviceInfo) -> FastAPI:
             sender.cancel()
             subscribers.discard(q)
 
+    from vsr_engine.api.editor import editor_router
+    app.include_router(editor_router, prefix="/editor", dependencies=[Depends(auth)])
+
     return app

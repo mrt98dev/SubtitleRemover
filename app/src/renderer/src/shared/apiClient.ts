@@ -88,6 +88,7 @@ export function createApiClient(conn: EngineConn, fetchImpl: typeof fetch = fetc
       request<Job<{ track: any[] }>>('POST', '/remover/track-watermark', { path, bbox, t }),
     refineLogo: (path: string, bbox: Bbox, time_range?: [number, number] | null) =>
       request<RefineResult>('POST', '/remover/refine-logo', { path, bbox, time_range: time_range ?? null }),
+    renderEditor: (project: any) => request<any>('POST', '/editor/render', project),
     listJobs: () => request<Job[]>('GET', '/jobs'),
     getJob: (id: string) => request<Job>('GET', `/jobs/${encodeURIComponent(id)}`),
     cancelJob: (id: string) => request<{ cancelled: boolean }>('POST', `/jobs/${encodeURIComponent(id)}/cancel`),
